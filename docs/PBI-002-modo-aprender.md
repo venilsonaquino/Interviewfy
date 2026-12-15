@@ -1,10 +1,15 @@
 # PBI-002 · Aprender como a URL vira uma página
 
 **Interviewfy · Desafio 1 · Programador JR**  
-**Situação** — Implementado e aprovado pelo QA em 15/12/2026.  
+**Situação** — Implementado, aprovado pelo QA e aceito pelo PO em 15/12/2026.
+
 **Entrega** — [Abrir o Interviewfy](../index.html) · [Consultar os testes](../tests/pbi-002.cjs)
 
 ## Resultado da validação
+
+**Parecer do PO** — Os nove critérios atendem ao escopo de Aprender. A revisão considerou a implementação, a suíte de testes e as sete capturas do QA. Na revalidação, os três perfis de interação passaram. Uma verificação complementar no Chrome confirmou os cinco pares de domínio e IP na ordem do vídeo e a troca de TCP para HTTP durante o envio de SYN. O HTTP seguiu pelos quadros 15 a 18 sem interferência da etapa cancelada.
+
+**Próximo item recomendado** — [PBI-003 · Ensaiar a resposta de entrevista sem pistas](PBI-003-ensaio-oral.md). Hoje, o convite para falar ao fim de Praticar ainda exibe os nomes dos protocolos. O próximo item propõe ocultar essas pistas até a pessoa decidir conferir a própria resposta.
 
 Os nove critérios funcionais passaram no Chrome. O QA acompanhou os 17 quadros de Aprender em cerca de 97 segundos, sem intervenção. A duração é própria da demonstração. As referências de 02:30 a 05:00 indicam a origem do conteúdo.
 

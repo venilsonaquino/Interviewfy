@@ -7,10 +7,13 @@
   <title>Interviewfy — Desafio 1</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="interview.css">
   <script defer src="effects.js"></script>
   <script defer src="scene.js"></script>
   <script defer src="lesson-view.js"></script>
   <script defer src="learn.js"></script>
+  <script defer src="interview-view.js"></script>
+  <script defer src="interview.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body data-mode="menu" data-step="intro">
@@ -87,6 +90,10 @@
     </section>
     <section id="game" aria-label="Cena interativa" hidden>
       <nav aria-label="Protocolos" id="protocols"></nav>
+      <div id="review-tools" hidden>
+        <button id="return-check" class="player-button"><svg class="reverse" aria-hidden="true"><use href="#arrow"/></svg>Voltar à conferência</button>
+        <strong></strong>
+      </div>
       <div id="stage"></div>
       <section id="lesson" hidden aria-label="Demonstração guiada">
         <div id="lesson-stage"></div>

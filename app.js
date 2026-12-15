@@ -76,11 +76,13 @@
   let pending = null;
   let currentHint = "";
 
-  function render(hint = "") {
+  function render(hint = "", resuming = false) {
     currentHint = hint;
     const step = steps[current];
+    if (step.name !== "finish") window.interview.reset();
     window.scene.render({
       step: step.name,
+      resuming,
       busy: Boolean(pending),
       hint,
       message: pending ? step.narration : step.prompt,
@@ -89,6 +91,7 @@
       visited: steps.slice(0, furthest + 1).map(item => item.name),
       action: pending ? step.name : ""
     });
+    if (step.name === "finish" && !resuming) window.interview.start();
   }
 
   function moveTo(index, hint = "") {
@@ -139,6 +142,7 @@
   function reset() {
     furthest = 0;
     moveTo(0);
+    document.getElementById("enter").focus({ preventScroll: true });
   }
 
   function jump(name) {
@@ -150,6 +154,7 @@
     pending?.abort();
     pending = null;
     window.learn.stop();
+    window.interview.reset();
     document.body.dataset.mode = mode;
   }
 
@@ -166,11 +171,16 @@
   function practice() {
     switchMode("practice");
     reset();
-    document.getElementById("enter").focus({ preventScroll: true });
+  }
+
+  function restoreFinish() {
+    window.learn.stop();
+    document.body.dataset.mode = "practice";
+    render("", true);
   }
 
   window.app = { menu, study, practice };
-  window.practice = { choose, back, replay, reset, jump };
+  window.practice = { choose, back, replay, reset, jump, restoreFinish };
   document.addEventListener("keydown", event => {
     if (event.repeat && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();

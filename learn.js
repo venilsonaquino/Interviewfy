@@ -3,6 +3,7 @@
 
   const lesson = document.getElementById("lesson");
   const chapters = { dns: 4, syn: 6, risk: 10, get: 15 };
+  const chapterStarts = Object.values(chapters);
   const frames = {
     2: { duration: 9000, cue: "start" },
     3: { duration: 5800, cue: "click" },
@@ -29,6 +30,7 @@
   let paused = false;
   let held = [];
   let cue;
+  let review = null;
 
   function cancelFrame() {
     if (clock) {
@@ -53,17 +55,32 @@
     cue = null;
   }
 
+  function advance() {
+    if (frame === review?.last) {
+      // Keep the final poses and the chapter result visible until the user leaves.
+      clock.onfinish = null;
+      clock = null;
+      window.lessonView.endReview();
+      return;
+    }
+    show(frame + 1);
+  }
+
   function show(next) {
     cancelFrame();
     frame = next;
     const { duration } = frames[frame];
     cue = frames[frame].cue;
-    window.lessonView.render({ frame, duration, paused });
+    window.lessonView.render({
+      frame, duration, paused,
+      isolated: review !== null,
+      atEnd: frame === 18
+    });
     if (duration) {
       // The independent clock shares the document timeline with all scene effects.
       clock = lesson.animate([], { duration, id: "lesson-clock" });
       clock.onfinish = event => {
-        if (event.target === clock && !paused) show(frame + 1);
+        if (event.target === clock && !paused) advance();
       };
     }
     if (paused) pauseEffects();
@@ -71,8 +88,17 @@
   }
 
   function start() {
+    review = null;
     paused = false;
     show(2);
+  }
+
+  function reviewChapter(index) {
+    const first = chapterStarts[index];
+    const last = (chapterStarts[index + 1] ?? 19) - 1;
+    review = { first, last };
+    paused = false;
+    show(first);
   }
 
   function stop() {
@@ -80,6 +106,7 @@
     cancelFrame();
     frame = 0;
     paused = false;
+    review = null;
     lesson.hidden = true;
     document.getElementById("lesson-stage").replaceChildren();
     document.getElementById("caption").textContent = "";
@@ -92,7 +119,7 @@
       pauseEffects();
     } else if (clock.playState === "finished") {
       // Pause may have happened between the last tick and the finish event.
-      show(frame + 1);
+      advance();
       return;
     } else {
       for (const effect of held) effect.play();
@@ -104,14 +131,15 @@
 
   function replay() {
     if (!frame) return;
+    if (review) return show(review.first);
     if (frame === 18) return start();
-    const chapter = Object.values(chapters).findLast(first => first <= frame);
+    const chapter = chapterStarts.findLast(first => first <= frame);
     show(chapter ?? 2);
   }
 
   function jump(name) {
-    if (frame && Object.hasOwn(chapters, name)) show(chapters[name]);
+    if (frame && !review && Object.hasOwn(chapters, name)) show(chapters[name]);
   }
 
-  window.learn = { start, stop, toggle, replay, jump };
+  window.learn = { start, stop, toggle, replay, jump, reviewChapter };
 })();

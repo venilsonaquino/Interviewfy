@@ -230,7 +230,13 @@
     toggle.innerHTML = paused ? icon("play") + "Continuar" : icon("pause") + "Pausar";
   }
 
-  function render({frame, paused, duration}) {
+  function endReview() {
+    if (document.activeElement === toggle) replay.focus({preventScroll:true});
+    toggle.hidden = true;
+    lesson.dataset.ended = "true";
+  }
+
+  function render({frame, paused, duration, isolated = false, atEnd = false}) {
     const entering = lesson.hidden;
     const wasFinished = lesson.dataset.frame === "18";
     if (entering) scene.showMode("learn");
@@ -239,6 +245,11 @@
     document.body.dataset.step = step;
     lesson.dataset.frame = frame;
     const chapter = [4, 6, 10, 15].findLastIndex(start => start <= frame);
+    document.getElementById("protocols").hidden = isolated;
+    document.getElementById("review-tools").hidden = !isolated;
+    lesson.dataset.isolated = String(isolated);
+    lesson.dataset.ended = "false";
+    if (isolated) document.querySelector("#review-tools strong").textContent = ["DNS","TCP","TLS","HTTP"][chapter];
     document.querySelectorAll("#protocols button").forEach((button, i) => {
       button.disabled = false;
       if (i === chapter) button.setAttribute("aria-current","step");
@@ -247,20 +258,23 @@
     stage.innerHTML = markup(frame, step);
     document.getElementById("caption").textContent = caption;
     setPaused(paused);
-    replay.hidden = toggle.hidden = finished;
-    lesson.querySelector(".end-actions").hidden = !finished;
+    replay.hidden = toggle.hidden = finished && !isolated;
+    lesson.querySelector(".end-actions").hidden = !finished || isolated;
     const progress = lesson.querySelector(".progress i");
-    const fraction = (frame - 2) / 16;
+    const first = isolated ? [4,6,10,15][chapter] : 2;
+    const count = isolated ? [2,4,5,3][chapter] : 16;
+    const fraction = (frame - first) / count;
     progress.style.transform = `scaleX(${fraction})`;
     if (!finished && !reduced.matches) {
-      progress.animate([{transform:progress.style.transform}, {transform:`scaleX(${fraction + 1/16})`}],
+      progress.animate([{transform:progress.style.transform}, {transform:`scaleX(${fraction + 1/count})`}],
         {duration, fill:"both"});
     }
     scene.connectBranch();
     illustrate(frame, step);
-    if (finished) document.getElementById("practice-now").focus({preventScroll:true});
+    if (isolated && atEnd) endReview();
+    else if (finished) document.getElementById("practice-now").focus({preventScroll:true});
     else if (entering || wasFinished) toggle.focus({preventScroll:true});
   }
 
-  window.lessonView = { render, setPaused };
+  window.lessonView = { render, setPaused, endReview };
 })();

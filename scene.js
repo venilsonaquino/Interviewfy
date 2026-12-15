@@ -112,15 +112,6 @@
   }
 
   function practiceScene(step) {
-    if (step === "finish") {
-      return `<div class="finished">
-        <div class="completed">${icon("check")} Página exibida</div>
-        ${browser(true)}
-        <h2>Agora, responda em voz alta</h2>
-        <p>${state.message}</p>
-      </div>`;
-    }
-
     const dns = step === "dns";
     const secure = ["tls", "get", "response"].includes(step);
     const tls = step === "risk" || step === "tls";
@@ -204,6 +195,8 @@
     game.hidden = !study;
     footer.hidden = true;
     stage.hidden = study;
+    $("#protocols").hidden = false;
+    $("#review-tools").hidden = true;
     stage.replaceChildren();
     $("#lesson").hidden = !study;
     $("#lesson-stage").replaceChildren();
@@ -232,8 +225,23 @@
     footer.hidden = !canBack;
     $("#back").disabled = !canBack;
     $("#repeat").disabled = !canReplay;
-    $("#message").textContent = step === "finish" ? "Reveja uma etapa ou recomece o desafio." : message;
+    const oral = step === "finish";
+    $("#protocols").hidden = oral;
+    $("#repeat").hidden = oral;
+    $(".instructions").hidden = oral;
+    for (const [id, label] of [["back", oral ? "Voltar à prática" : "Voltar"], ["reset", oral ? "Recomeçar prática" : "Recomeçar"]]) {
+      const button = $("#" + id);
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      button.querySelector("span").textContent = label;
+    }
+    $("#message").textContent = oral ? "" : message;
     $("#hint").textContent = busy ? "" : hint;
+    if (oral) {
+      stage.replaceChildren();
+      if (!next.resuming) effects.sound("finish");
+      return;
+    }
 
     for (const [i, button] of [...$("#protocols").children].entries()) {
       button.disabled = !visited.includes(button.dataset.jump) || chapter[step] === i;
@@ -246,9 +254,8 @@
     } else if (rebuild) {
       stage.innerHTML = practiceScene(step);
       connectBranch();
-      if (step === "finish") effects.sound("finish");
       if (changed && !busy && !motion.matches) {
-        const target = step === "finish" ? $(".finished") : $(".scene-heading");
+        const target = $(".scene-heading");
         target.animate([{opacity: 0}, {opacity: 1}], 370);
         if (step === "dns") {
           const client = $(".client .browser");
@@ -259,8 +266,8 @@
           ], {duration: 570, easing: "ease-out"});
           $(".tower").animate([{opacity: 0, translate: "50px 0"}, {opacity: 1, translate: "0 0"}], 570);
         }
-        if (step === "risk" || step === "finish") {
-          const focus = $(step === "risk" ? ".capture" : ".finished .browser");
+        if (step === "risk") {
+          const focus = $(".capture");
           focus.animate([{transform: "scale(.84)", opacity: 0}, {transform: "scale(1)", opacity: 1}],
             {duration: 520, easing: "ease-out"});
         }

@@ -1,0 +1,89 @@
+/* Oral rehearsal */
+#stage:has(.oral) { padding: 24px 0; }
+.oral { gap: clamp(12px,2.4vh,28px); max-width: 92vw; }
+.oral-art .browser { width: min(48vw,32vh,345px); }
+.oral h2 { color: var(--orange); }
+.oral.finished p { color: #f4f6fc; font-size: clamp(18px,1.7vw,28px); max-width: min(39em,90vw); }
+.oral p span { color: #a8e4d0; }
+.oral > span { color: var(--soft); text-wrap: balance; }
+.oral p:focus-visible, .self-check h2:focus-visible {
+  outline: 2px solid #ffae6675; outline-offset: 5px; border-radius: 8px;
+}
+.oral .primary { margin-top: 6px; }
+body[data-step=finish] footer { min-height: auto; padding-block: 15px; }
+body[data-step=finish] footer button span { display: inline; }
+body[data-step=finish] footer button { min-height: 44px; }
+
+/* Four independent self-assessments */
+#stage:has(.self-check) { padding: clamp(16px,3vh,36px) 0; }
+.self-check { width: min(92vw, 1072px); }
+.self-check h2 { margin: 0 auto 22px; font-size: clamp(24px,2.45vw,38px); letter-spacing: -.035em; width: fit-content; text-wrap: balance; }
+.points { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.point {
+  display:flex; flex-direction: column; padding: 12px 22px 19px;
+  border: 1px solid #383d4b; border-radius: 17px; text-align:left;
+  background: linear-gradient(140deg, #222631f2,#161922f2);
+  box-shadow: 0 6px 18px #0002;
+}
+.point-heading, .point h3, .point button, .check-actions {
+  display: flex; align-items:center; justify-content: center; gap: 9px;
+}
+.point-heading { justify-content: space-between; }
+.point h3 { margin: 0; font: bold 22px var(--mono); }
+.point h3 b { font-size: 13px; color: var(--orange); background:#38271d; border:1px solid #815130; border-radius: 9px; padding: 6px; }
+.point button { min-height:44px; font-size: 15px; font-weight: 600; border-radius: 10px; }
+.point button svg { width: 17px; height: 17px; }
+.point [data-review] { color: #ffa761; gap: 5px; padding: 0 5px; }
+.point [data-review] svg { width: 14px; }
+.point [data-review]:hover { background: #ffffff09; }
+.point p { margin: 7px 0 16px; color: #dce1eb; line-height:1.46; flex: 1; }
+.point [role=group] { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.point [data-point] { color:#cbd2de; background:#12151c; border:1px solid #3a424f; }
+.point [data-point]:hover { border-color: #777e8d; }
+.point [aria-pressed=true] { background:#3c291c; color:#ffb476; border-color:var(--orange); box-shadow:inset 0 0 0 1px var(--orange); }
+.point [aria-pressed=true] svg { border-radius:50%; background:var(--orange); color:#301604; stroke-width:3; padding:3px; width:21px; height:21px; }
+.check-actions { margin-top: 22px; gap:16px; }
+.check-actions button { font-size: 16px; min-height: 46px; padding-inline: 18px; gap: 10px; justify-content:center; }
+@media(prefers-reduced-motion:no-preference) {
+  .reveal-points .point { animation: point-enter .33s ease-out backwards; animation-delay: calc(65ms * var(--i)); }
+  @keyframes point-enter { from { opacity: 0; transform: translateY(9px); } }
+}
+#review-tools { display:flex; align-items:center; justify-content:space-between; width:92%; margin: 12px auto 0; }
+#review-tools strong { color:var(--orange); font: bold 19px var(--mono); }
+#lesson[data-isolated=true] .progress i { display:none; }
+#lesson[data-isolated=true][data-ended=true] .player { grid-template-columns:1fr auto; }
+#lesson[data-ended=true] #caption { margin:0; text-align:left; }
+#lesson[data-ended=true] #replay-chapter { justify-self:center; }
+@media(max-width:850px) {
+  .point { padding: 10px 14px 15px; }
+  #lesson[data-isolated=true][data-ended=true] .player { grid-template-columns:1fr; }
+  #lesson[data-ended=true] #caption { text-align:center; }
+}
+@media(max-width:740px) {
+  .points { grid-template-columns: 1fr; gap:12px; }
+  .self-check { max-width:520px; }
+  .self-check h2 { margin-bottom: 15px; }
+  .point p { font-size: 15px; }
+  .point button, .check-actions button { font-size:14px; gap:5px; }
+  .point [role=group] { gap:6px; }
+  .check-actions { gap:10px; }
+  .check-actions button { padding-inline:9px; }
+  .oral > span { font-size: 14px; }
+  .oral .primary { font-size: 16px; padding-inline: 16px; min-height:46px; gap: 8px; }
+  body[data-step=finish] footer { gap: 5px; padding: 10px 3%; }
+  body[data-step=finish] footer button { padding-inline: 6px; font-size: 13px; }
+}
+@media(max-height:680px) {
+  #review-tools { margin-top:4px; }
+  #review-tools button { min-height:44px; }
+  #stage:has(.oral) { padding-block: 12px; }
+  .oral-art .browser { width: min(40vw,24vh); }
+  .oral.finished { gap: 13px; }
+  .oral.finished p { font-size: 16px; }
+}
+@media(max-width:370px) {
+  .point button { font-size:13px; }
+  .check-actions { flex-direction:column-reverse; }
+  .check-actions button { width:100%; }
+  body[data-step=finish] footer button svg { display:none; }
+}
