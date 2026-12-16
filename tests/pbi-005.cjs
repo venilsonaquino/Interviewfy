@@ -11,6 +11,9 @@ async function run(browser) {
     await select.selectOption(language);
     assert.equal(await page.evaluate(() => document.activeElement.id), "language");
     assert.equal(await page.locator("html").getAttribute("lang"), language);
+    const flag = await page.locator(".language-picker").evaluate(element =>
+      getComputedStyle(element, "::before").backgroundImage);
+    assert.match(flag, language === "pt-BR" ? /conic-gradient/ : /repeating-linear-gradient/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   };
   await page.goto(pathToFileURL(require.resolve("../index.html")).href);

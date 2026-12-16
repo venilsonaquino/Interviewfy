@@ -14,6 +14,8 @@ Como pessoa que se prepara para uma entrevista técnica, quero escolher entre **
 
 ## Design · Seletor e comportamento
 
+- Exibir a bandeira do Brasil para Português (Brasil) e a dos Estados Unidos para English (US). Manter o nome completo ao lado da bandeira ativa. Em navegadores que permitem personalizar as opções do controle nativo, incluir também as bandeiras na lista e marcar a opção selecionada.
+
 - Posicionar o seletor no cabeçalho, acessível desde a abertura e durante os modos da plataforma, inclusive em tela cheia. Usar um controle nativo com o rótulo **Idioma** ou **Language** e as opções **Português (Brasil)** e **English (US)** nos dois idiomas. Mostrar a opção ativa no próprio controle.
 - Aplicar a troca ao confirmar a opção, sem modal. Manter o foco no seletor e a tela na etapa atual para que a pessoa possa continuar de onde parou.
 - Validar os dois idiomas a 320 px e em desktop. Permitir quebra de linha onde necessário e acomodar o seletor no cabeçalho sem encobrir os controles de modo, áudio e tela cheia.

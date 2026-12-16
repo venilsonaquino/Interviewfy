@@ -54,13 +54,13 @@ header {
 .crumb span { color: #69717e; }
 .crumb strong, em { color: var(--orange); font-weight: 650; font-style: normal; }
 .tools { gap: 8px; margin-left: auto; }
-#language:lang(pt-BR), #language option[value="pt-BR"] {
+.language-picker:lang(pt-BR), #language option[value="pt-BR"] {
   --flag: radial-gradient(circle, #173780 0 27%, transparent 29%),
     conic-gradient(from 60deg at 10% 50%, #ffdf00 60deg, transparent 0) left / 50% 100% no-repeat,
     conic-gradient(from 240deg at 90% 50%, #ffdf00 60deg, transparent 0) right / 50% 100% no-repeat,
     #009b3a;
 }
-#language:lang(en-US), #language option[value="en-US"] {
+.language-picker:lang(en-US), #language option[value="en-US"] {
   --flag: radial-gradient(circle, white .55px, transparent .7px) 0 0 / 2px 2px,
     #334982;
 }
@@ -76,7 +76,8 @@ header {
   min-height: 40px;
   padding: 0 10px;
 }
-#language::before, #language option::before {
+.language-picker { position: relative; }
+.language-picker::before, #language option::before {
   content: "";
   flex: none;
   width: 22px;
@@ -84,7 +85,15 @@ header {
   border-radius: 2px;
   background: var(--flag);
 }
-#language:lang(en-US)::before, #language option[value="en-US"]::before {
+.language-picker::before {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+.language-picker:lang(en-US)::before, #language option[value="en-US"]::before {
   background:
     repeating-linear-gradient(#c23949 0 1px, white 1px 2px) right / 12px 100% no-repeat,
     repeating-linear-gradient(white 0 1px, #c23949 1px 2px) bottom / 100% 7px no-repeat,
@@ -116,6 +125,11 @@ header {
 @media (max-width: 380px) {
   header .brand { display: none; }
   header .tools { width: 100%; justify-content: space-between; }
+}
+.language-picker #language { padding-left: 36px; }
+@media (max-width: 380px) {
+  .language-picker::before { left: 4px; }
+  .language-picker #language { padding-left: 29px; }
 }
 .mode { gap: 9px; font-size: 15px; font-weight: 600; color: var(--orange); margin-right: 15px; }
 .mode svg { width: 23px; height: 23px; }
