@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lesson.css">
   <link rel="stylesheet" href="interview.css">
+  <script defer src="languages.js"></script>
   <script defer src="effects.js"></script>
   <script defer src="scene.js"></script>
   <script defer src="lesson-view.js"></script>
@@ -44,6 +45,10 @@
     </div>
     <div class="crumb"><strong>Desafio 1</strong><span>/</span>Programador JR</div>
     <div class="tools">
+      <select id="language" aria-label="Idioma" title="Idioma">
+        <option lang="pt-BR" value="pt-BR">Português (Brasil)</option>
+        <option lang="en-US" value="en-US">English (US)</option>
+      </select>
       <button class="mode" id="modes" title="Trocar de modo" hidden></button>
       <button id="audio" title="Desativar som" aria-label="Desativar som"><svg><use href="#sound"/></svg></button>
       <button id="full" title="Tela cheia" aria-label="Tela cheia"><svg><use href="#expand"/></svg></button>

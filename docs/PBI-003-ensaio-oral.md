@@ -2,13 +2,13 @@
 
 **Interviewfy · Desafio 1 · Programador JR**
 
-**Situação** — Implementado e aprovado pelo QA em 15/12/2026.
+**Situação** — Implementado, aprovado pelo QA em 15/12/2026 e aceito funcionalmente pelo PO.
 
 **Pré-requisito atendido** — [PBI-002 · Modo Aprender](PBI-002-modo-aprender.md), aceito pelo PO após a validação do QA.
 
 ## O que muda para quem estuda
 
-Hoje, ao terminar [Praticar](../index.html), a pessoa recebe o convite para responder em voz alta. Os nomes dos quatro protocolos ainda aparecem na tela e sugerem a ordem da resposta. Ao terminar de falar, a pessoa também precisa decidir sozinha qual trecho vale a pena rever.
+Antes desta entrega, ao terminar [Praticar](../index.html), a pessoa recebia o convite para responder em voz alta. Os nomes dos quatro protocolos apareciam na tela e sugeriam a ordem da resposta. Ao terminar de falar, a pessoa precisava decidir sozinha qual trecho valia a pena rever.
 
 **História de usuário**
 
@@ -95,3 +95,9 @@ O QA verificou a árvore de acessibilidade do Chrome e os eventos do Web Audio. 
 Os [testes de ensaio](../tests/pbi-003.cjs) passaram em 1280 × 720, 390 × 844 e 320 × 568. A suíte acelera as animações em seis vezes para verificar as transições, as marcações, a pausa, os quatro finais de capítulo, a repetição, a volta à conferência e o reinício. Ela inspeciona a árvore de acessibilidade em busca de pistas durante a fala.
 
 A [regressão de Aprender e Praticar](../tests/pbi-002.cjs) passou em tempo real com mouse, teclado e toque simulado. Para repetir os testes com Node.js, Chrome e Playwright disponíveis, execute `node tests/pbi-002.cjs` e `node tests/pbi-003.cjs` na raiz do projeto.
+
+## Parecer do PO
+
+O PO aceitou os dez critérios funcionais. Na revalidação, as duas suítes passaram executadas separadamente. A execução simultânea apresentou falhas de tempo na suíte acelerada. A validação com pessoas continua em aberto.
+
+Hoje, **Quero rever** registra uma dúvida e **Rever trecho** reproduz a explicação. O [PBI-004 · Praticar os trechos que marquei](PBI-004-praticar-selecionados.md) propõe permitir que a pessoa também refaça as decisões desses trechos antes de ensaiar de novo.

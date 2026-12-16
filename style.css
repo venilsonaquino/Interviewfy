@@ -54,6 +54,69 @@ header {
 .crumb span { color: #69717e; }
 .crumb strong, em { color: var(--orange); font-weight: 650; font-style: normal; }
 .tools { gap: 8px; margin-left: auto; }
+#language:lang(pt-BR), #language option[value="pt-BR"] {
+  --flag: radial-gradient(circle, #173780 0 27%, transparent 29%),
+    conic-gradient(from 60deg at 10% 50%, #ffdf00 60deg, transparent 0) left / 50% 100% no-repeat,
+    conic-gradient(from 240deg at 90% 50%, #ffdf00 60deg, transparent 0) right / 50% 100% no-repeat,
+    #009b3a;
+}
+#language:lang(en-US), #language option[value="en-US"] {
+  --flag: radial-gradient(circle, white .55px, transparent .7px) 0 0 / 2px 2px,
+    #334982;
+}
+#language {
+  background-color: #191d27;
+  cursor: pointer;
+  color: #e2e5ed;
+  border: 1px solid #414655;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  min-height: 40px;
+  padding: 0 10px;
+}
+#language::before, #language option::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--flag);
+}
+#language:lang(en-US)::before, #language option[value="en-US"]::before {
+  background:
+    repeating-linear-gradient(#c23949 0 1px, white 1px 2px) right / 12px 100% no-repeat,
+    repeating-linear-gradient(white 0 1px, #c23949 1px 2px) bottom / 100% 7px no-repeat,
+    var(--flag);
+}
+@supports (appearance: base-select) {
+  #language, #language::picker(select) {
+    appearance: base-select;
+    background-color: #191d27;
+    border: 1px solid #414655;
+    border-radius: 9px;
+    color: #e2e5ed;
+  }
+  #language, #language option { align-items: center; gap: 8px; }
+  #language::picker(select) { margin-top: 5px; padding: 4px; }
+  #language option { padding: 12px 10px; border-radius: 6px; }
+  #language option:checked { color: var(--orange); }
+  #language option:hover, #language option:focus { background-color: #303543; }
+  #language option::checkmark { order: 1; margin-left: auto; }
+}
+#language:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  header .crumb { display: none; }
+}
+@media (max-width: 740px) {
+  header .brand { font-size: 0; gap: 0; }
+  #language { font-size: 12px; padding: 0 4px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  header .brand { display: none; }
+  header .tools { width: 100%; justify-content: space-between; }
+}
 .mode { gap: 9px; font-size: 15px; font-weight: 600; color: var(--orange); margin-right: 15px; }
 .mode svg { width: 23px; height: 23px; }
 .tools button, footer button {
