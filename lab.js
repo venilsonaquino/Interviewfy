@@ -117,7 +117,7 @@
     button("inside").innerHTML=icon("find")+(view==="inside"?t("Voltar ao servidor","Back to server"):t("Por baixo dos panos","Under the hood"));
     button("speak").classList.toggle("primary",!done());
     meter("cpu",usage+"%",usage,`${tasks.length} / ${cores(model.cores)} ${t("em uso","in use")}`);
-    meter("ram",`3 / ${ram()} GB`,300/ram,`${free} GB ${t(free===1?"livre":"livres","free")} · ${t("máx.","max.")} 12 GB`);
+    meter("ram",`3 / ${ram()} GB`,300/ram(),`${free} GB ${t(free===1?"livre":"livres","free")} · ${t("máx.","max.")} 12 GB`);
     root.querySelectorAll(".lab-job").forEach((row,i)=>{
       const n=tasks.indexOf(i);
       row.dataset.active=n!==-1;

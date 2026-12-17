@@ -175,6 +175,7 @@ async function run(browser, input, width, height) {
   await cpu(1);
   await ram(4);
   await paused(false);
+  assert.equal(await lab.locator("#lab-ram i").evaluate(el => el.style.width), "75%");
   assert.match(await lab.locator("#lab-ram strong").innerText(), /3\s*\/\s*4/);
   if (input === "mouse") {
     await verifyScheduler(page);
