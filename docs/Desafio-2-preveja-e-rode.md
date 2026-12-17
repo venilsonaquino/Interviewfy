@@ -4,9 +4,9 @@
 
 [Percorrer as telas no PDF](../output/pdf/03-Interviewfy-Preveja-e-rode.pdf) · [Abrir o vídeo em 06:40](https://youtu.be/b_yP7fhGwK8?t=400)
 
-A pergunta que une os dois exemplos é **por que a mesma estratégia que encurtou a busca de preços não faz um único núcleo converter três vídeos ao mesmo tempo?** A pessoa testa uma ideia, observa o que mudou e tenta explicar o resultado como faria na entrevista.
+A pergunta que une os dois exemplos é **por que a mesma estratégia que encurtou a busca de preços não faz um único núcleo converter um vídeo em três resoluções ao mesmo tempo?** A pessoa testa uma ideia, observa o que mudou e tenta explicar o resultado como faria na entrevista.
 
-Esta proposta cobre o intervalo de 06:40 a 09:25 do MP4 fornecido. O PDF mostra quadros estáticos com navegação. As interações, as perguntas em português, o ensaio e a versão para celular são propostas da equipe. A numeração do desafio é provisória. O [PBI-004](PBI-004-praticar-selecionados.md) continua ligado ao Desafio 1.
+O [PBI-004](PBI-004-praticar-selecionados.md) implementa o Desafio 2 com base no intervalo de 06:40 a 09:25 do MP4 fornecido. O PDF mostra quadros estáticos com navegação. As interações, as perguntas em português, o ensaio e a versão para celular são adaptações da equipe. Para experimentar, abra o [Interviewfy](../index.html) e escolha **Desafio 2 · Preveja e rode**.
 
 ## O que a equipe decidiu
 

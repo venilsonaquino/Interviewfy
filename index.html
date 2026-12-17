@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lesson.css">
   <link rel="stylesheet" href="interview.css">
+  <link rel="stylesheet" href="desafio2.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="lab-views.css">
   <script defer src="languages.js"></script>
   <script defer src="effects.js"></script>
   <script defer src="scene.js"></script>
@@ -15,6 +18,12 @@
   <script defer src="learn.js"></script>
   <script defer src="interview-view.js"></script>
   <script defer src="interview.js"></script>
+  <script defer src="desafio2-view.js"></script>
+  <script defer src="desafio2.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-drag.js"></script>
+  <script defer src="lab-view.js"></script>
+  <script defer src="lab.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body data-mode="menu" data-step="intro">
@@ -92,9 +101,29 @@
           <svg aria-hidden="true"><use href="#gamepad"/></svg>
           <span>Praticar<small>Escolha o próximo passo</small></span>
         </button>
+        <button id="challenge2-open">
+          <svg aria-hidden="true" viewBox="0 0 30 26"><path d="M2 13h6c6 0 5-9 11-9h8M8 13c6 0 5 9 11 9h8M14 13h13"/><circle cx="27" cy="4" r="1.5"/><circle cx="27" cy="13" r="1.5"/><circle cx="27" cy="22" r="1.5"/></svg>
+          <strong>Desafio 2</strong><span>Preveja e rode</span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
       </div>
       <button class="primary" id="enter" data-choice="enter" hidden>Pressionar Enter <svg><use href="#return"/></svg></button>
     </section>
+    <section id="challenge2" aria-labelledby="d2-title" hidden></section>
+    <section id="lab-menu" hidden>
+      <button id="lab-exit"><svg aria-hidden="true"><use href="#arrow"/></svg>Voltar ao início</button>
+      <div>
+        <strong>Desafio 2</strong>
+        <h2>Concorrência e paralelismo</h2>
+        <div class="lm-choices">
+          <button id="lab-study"><svg aria-hidden="true"><use href="#book"/></svg><b>Aprender</b>
+            <span>Preveja e rode</span><small>Compare a busca de preços com a conversão de um vídeo.</small></button>
+          <button id="lab-practice"><svg aria-hidden="true"><use href="#gamepad"/></svg><b>Praticar</b>
+            <span>Assuma o servidor</span><small>Arraste peças, teste configurações e descubra o gargalo.</small></button>
+        </div>
+      </div>
+    </section>
+    <section id="lab" hidden></section>
     <section id="game" aria-label="Cena interativa" hidden>
       <nav aria-label="Protocolos" id="protocols"></nav>
       <div id="review-tools" hidden>

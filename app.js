@@ -153,15 +153,46 @@
   function switchMode(mode) {
     pending?.abort();
     pending = null;
+    if (document.body.dataset.mode === "challenge2") {
+      window.challenge2.stop();
+      window.lab.stop();
+      document.getElementById("lab-menu").hidden = true;
+      document.getElementById("challenge2").hidden = true;
+      document.querySelector(".crumb strong").textContent = "Desafio 1";
+    }
     window.learn.stop();
     window.interview.reset();
     document.body.dataset.mode = mode;
   }
 
   function menu() {
+    const fromChallenge = document.body.dataset.mode === "challenge2";
     switchMode("menu");
     window.scene.menu();
+    if (fromChallenge) document.getElementById("challenge2-open").focus();
   }
+
+  function challenges() {
+    const returning = !document.getElementById("lab").hidden;
+    switchMode("challenge2");
+    document.querySelector(".opening").hidden = true;
+    document.querySelector(".crumb strong").textContent = "Desafio 2";
+    document.title = "Interviewfy — Desafio 2";
+    document.getElementById("lab-menu").hidden = false;
+    document.getElementById(returning ? "lab-practice" : "lab-study").focus();
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("challenge2-open").addEventListener("click", challenges);
+  document.getElementById("lab-exit").addEventListener("click", menu);
+  document.getElementById("lab-practice").addEventListener("click", () => {
+    document.getElementById("lab-menu").hidden = true;
+    window.lab.start(challenges);
+  });
+  document.getElementById("lab-study").addEventListener("click", () => {
+    document.getElementById("lab-menu").hidden = true;
+    document.getElementById("challenge2").hidden = false;
+    window.challenge2.start();
+  });
 
   function study() {
     switchMode("learn");
