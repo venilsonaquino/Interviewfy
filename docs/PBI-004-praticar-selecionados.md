@@ -17,6 +17,18 @@ A segunda previsão precede a conversão de um vídeo em 480p, 720p e 1080p. A f
 
 ## Praticar · Assuma o servidor
 
+### Evolução do simulador após o PR #1
+
+As regras abaixo atualizam a versão inicial registrada neste documento. As evidências e os critérios originais foram mantidos para referência.
+
+- **[Servidor pronto](../output/qa-pbi-004/servidor-pronto.png)** — A pessoa monta o servidor com CPU em 0% e 1 GB de RAM em uso. **Iniciar** dispara a primeira conversão. **Pausar** congela o lote e os gráficos. **Continuar** retoma o processamento.
+- **Troca direta** — Soltar um módulo diferente sobre um banco ocupado devolve a peça anterior à bancada. O limite de 12 GB se aplica ao total após a substituição. A troca preserva os percentuais já processados.
+- **[Pico de carga](../output/qa-pbi-004/servidor-pico.png)** — A cada meio segundo, o monitor registra uma amostra fictícia de leitura, conversão ou gravação. O uso da CPU segue a demanda da fase e a fração de núcleos ocupados. A RAM oscila entre 1 GB em repouso e 3,6 GB no pico, sempre dentro dos 4 GB iniciais. A comparação usa o pico como referência.
+- **Uso alto** — A partir de 90%, o indicador fica vermelho e ganha um aviso em texto. Uma CPU muito ocupada pode estar processando as três resoluções ao mesmo tempo. Observe a fila para identificar o gargalo.
+- **Repetir lotes** — Ao marcar a opção, o servidor volta ao repouso por 1,5 s entre lotes e conserva o hardware. Com a opção desmarcada, o resultado permanece até uma nova ação. **Reiniciar laboratório** restaura o estado pronto.
+
+### Registro da versão inicial integrada no PR #1
+
 ### História e objetivo
 
 Como pessoa que se prepara para uma entrevista, quero testar mudanças de memória e processador enquanto o serviço converte um vídeo, para descobrir qual recurso limita a execução e justificar minha decisão com o que observei.

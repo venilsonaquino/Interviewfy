@@ -42,7 +42,7 @@
       </div>
       <div class="lab-feedback" role="status" aria-live="polite"></div>
       <div class="lab-bench" data-bench tabindex="-1" aria-label="${t("Bancada de peças","Parts tray")}">
-        <p>${t("Segure uma peça e solte no encaixe do servidor.","Drag a component to a server slot.")}</p>
+        <p>${t("Arraste uma peça para instalar ou substituir.","Drag a part to install or replace it.")}</p>
         <div class="lab-parts">${parts}</div>
       </div>
     </div>`;
@@ -50,8 +50,9 @@
 
   function monitor(){
     return `<div class="lab-monitor">
-      <h3>${t("Conversão de vídeo","Video conversion")}</h3>
-      <div class="lab-meters">${["cpu","ram"].map(id=>`<div id="lab-${id}"><span>${id.toUpperCase()}</span><strong></strong><div class="lab-bar"><i></i></div><small></small></div>`).join("")}</div>
+      <h3>${t("Conversão de vídeo","Video conversion")}<small class="lab-phase"></small></h3>
+      <div class="lab-meters">${["cpu","ram"].map(id=>`<div id="lab-${id}"><span>${id.toUpperCase()}<em>${t("Uso alto","High load")}</em></span><strong></strong><div class="lab-bar"><i></i></div><small></small>
+        <svg class="lab-chart" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><polygon/><polyline/></svg></div>`).join("")}</div>
       <div class="lab-jobs">${names.map((res,i)=>`<div class="lab-job" style="--job:${colors[i]}"><strong>${res}</strong><span></span><b></b><div class="lab-bar"><i></i></div></div>`).join("")}</div>
       <div class="lab-queue"></div>
       <p class="lab-info"></p>
@@ -65,7 +66,8 @@
       <span>${t("Simulação","Simulation")}</span><h2 tabindex="-1">${t("Assuma o servidor","Take control of the server")}</h2>
       ${action("pause",t("Pausar","Pause"),"pause")}${action("reset",t("Reiniciar laboratório","Reset lab"),"restart")}
     </div>
-    <p class="lab-goal" role="status"></p>
+    <div class="lab-controls"><p class="lab-goal" role="status"></p>
+    <label><input type="checkbox" id="lab-repeat"> ${t("Repetir lotes","Repeat batches")}</label></div>
     <div class="lab-layout">${board()}${monitor()}</div>
     <div class="lab-actions">
       ${action("inside",t("Por baixo dos panos","Under the hood"),"find")}
@@ -85,8 +87,8 @@
     const m=window.labEngine.create(n);
     for(let i=0;i<3;i++)window.labEngine.tick(m);
     return `<section><h3>${title}</h3><strong>${cores(n)} · ${ram} GB RAM</strong>
-      <p>${t("Memória livre","Free memory")} · ${ram-3} GB</p>
-      <p>CPU 100% · ${n} ${t("em execução","running")} · ${3-n} ${t("na fila","queued")}</p>
+      <p>${t("RAM livre no pico","Free RAM at peak")} · ${(ram-3.6).toFixed(1)} GB</p>
+      <p>${t("Pico de CPU","Peak CPU")} 100% · ${n} ${t("em execução","running")} · ${3-n} ${t("na fila","queued")}</p>
       ${tape(m.history,n)}</section>`;
   }
   function overlay(view,m,ram){

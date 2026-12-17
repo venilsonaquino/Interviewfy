@@ -146,7 +146,8 @@
       begin(origin);
       const fallback = hold.source.startsWith("cpu") ? '[data-slot="cpu"]' :
         hold.source.startsWith("ram") ? '[data-slot="r0"]' : "[data-bench]";
-      const target = root.querySelector(".lab-compatible") || root.querySelector(fallback);
+      const target = root.querySelector('.lab-compatible[data-filled="false"]') ||
+        root.querySelector(".lab-compatible") || root.querySelector(fallback);
       preview(target);
       target.focus();
     }
@@ -162,14 +163,15 @@
         return;
       }
       const cpu = target === "cpu";
-      const returnPiece = target === "bench" || cpu;
-      const old = returnPiece ? (cpu ? el : origin) : null;
-      const retiring = cpu && !motion.matches ? copy(old) : null;
-      const home = returnPiece && root.querySelector('[data-part="'+(cpu?"cpu":"ram")+old.dataset.value+'"]');
+      const removing = target === "bench";
+      const replacing = cpu || el.dataset.filled === "true";
+      const slot = removing ? origin : el;
+      const retiring = replacing && !motion.matches ? copy(slot) : null;
+      const home = (replacing || removing) &&
+        root.querySelector('[data-part="'+(cpu?"cpu":"ram")+slot.dataset.value+'"]');
       commit(source, target);
       travel(retiring, home || root.querySelector("[data-bench]"));
-      travel(ghost, home && !cpu ? home : el);
-      const slot = target === "bench" ? origin : el;
+      travel(ghost, removing && home ? home : el);
       pulse(slot, root.querySelector(cpu ? "#lab-cpu" : "#lab-ram"));
       slot.focus({ preventScroll: true });
     }

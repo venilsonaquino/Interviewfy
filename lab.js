@@ -7,6 +7,9 @@
   const engine=window.labEngine;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const duration=1500;
+  let started, repeat, samples, sampleIndex;
+  const running=()=>started&&!paused&&!done();
+  const cycling=()=>repeat&&done();
   let model, paused, view, previousView, sourceAction, scroll, drag, home, frame, last, elapsed, reached;
   const ram=()=>4+model.slots.reduce((sum,n)=>sum+n,0);
   const visible=()=>view==="server"||view==="inside";
@@ -31,11 +34,11 @@
       return {ok:true,text:`CPU  ${cores(model.cores)} → ${cores(value)}`};
     }
     if(!/^r\d$/.test(target))return reject(t("Use um banco de RAM livre.","Use an empty RAM slot."));
-    if(ram()===12)return reject(t("Limite de 12 GB atingido. Remova um módulo.","12 GB limit reached. Remove a module."));
-    if(model.slots.every(Boolean))return reject(t("Bancos cheios. Retire um módulo.","All slots are full. Remove a module."));
-    if(model.slots[Number(target[1])])return reject(t("Banco ocupado. Escolha outro.","Slot occupied. Choose another."));
-    if(ram()+value>12)return reject(t("Este módulo ultrapassa o limite de 12 GB.","This module exceeds the 12 GB limit."));
-    return {ok:true,text:`RAM  ${ram()} GB → ${ram()+value} GB ${t("de","of")} 12 GB`};
+    const bank=Number(target[1]), old=model.slots[bank], total=ram()-old+value;
+    if(old===value)return reject(t("Já há um módulo desse tamanho.","This slot already has that size."));
+    if(total>12)return reject(t("Este módulo ultrapassa o limite de 12 GB.","This module exceeds the 12 GB limit."));
+    const swap=old?`B${bank+1} · ${old} → ${value} GB · `:"";
+    return {ok:true,text:`${swap}RAM ${ram()} → ${total} GB`};
   }
 
   function commit(source,target){
@@ -78,11 +81,42 @@
     });
   }
 
-  function meter(id,value,percent,detail){
+  function meter(id,value,percent,detail,index){
     const box=$("#lab-"+id);
+    box.dataset.high=percent>=90;
     box.querySelector("strong").textContent=value;
     box.querySelector("i").style.width=percent+"%";
     box.querySelector("small").textContent=detail;
+    const points=samples.map((s,i)=>`${200-5*(samples.length-i-1)},${34-s[index]*.32}`).join(" ");
+    box.querySelector("polyline").setAttribute("points",points);
+    box.querySelector("polygon").setAttribute("points",`0,36 ${points} 200,36`);
+  }
+  // Three samples per interval. Buffer use depends on the work, not installed capacity.
+  function monitor(){
+    const idle=!started||done(), n=idle?0:active().length;
+    const step=Math.floor(elapsed/500);
+    // A video segment spans several scheduler slices. Hold peaks long enough to inspect.
+    const index=(model.history.length*3+step)%15;
+    const phase=idle?0:index===0||index===8?1:index===7||index>=13?3:2;
+    const demand=[38,100,96,94,100,98,91,64,42,95,100,93,98,72,57];
+    const cpu=Math.round(demand[index]*n/model.cores);
+    const used=[1,2.4,3.6,2.8][phase], percent=100*used/ram();
+    const fmt=x=>String(+x.toFixed(1)).replace(".",t(",","."));
+    const sample=[cpu,percent];
+    if(sampleIndex!==step){
+      samples.shift();
+      samples.push(sample);
+      sampleIndex=step;
+    }else samples[samples.length-1]=sample;
+    root.dataset.running=running();
+    root.dataset.load=cpu>=90?"high":cpu>=50?"medium":"low";
+    // Adjust speed without jumping to a different angle at each phase boundary.
+    const fan=$(".lab-fan g").getAnimations()[0];
+    if(fan)fan.updatePlaybackRate(1+cpu/40);
+    $(".lab-phase").textContent=!started?t("Pronto","Ready"):paused?t("Pausa","Paused"):
+      [t("Concluído","Done"),t("Leitura","Reading"),t("Conversão","Encoding"),t("Gravação","Writing")][phase];
+    meter("cpu",cpu+"%",cpu,`${n} / ${cores(model.cores)} ${t("em uso","in use")}`,0);
+    meter("ram",`${fmt(used)} / ${ram()} GB`,percent,`${fmt(ram()-used)} GB ${t("livres","free")}`,1);
   }
   function traces(tasks){
     const group=$("#lab-traces");
@@ -99,10 +133,8 @@
       ${rows.length?`<h4>${t("Últimos intervalos","Recent intervals")}</h4>${tape(rows,lanes)}`:""}`;
   }
   function update(){
-    const tasks=active();
+    const tasks=started?active():[];
     const rest=model.queue.slice(tasks.length);
-    const usage=Math.round(100*tasks.length/model.cores);
-    const free=ram()-3;
     root.dataset.paused=paused;
     root.dataset.done=done();
     const goal=$(".lab-goal");
@@ -110,14 +142,15 @@
     const message=reached?t("✓ Missão cumprida! As três resoluções avançaram juntas.","✓ Mission complete! All three resolutions advanced together."):
       t("Faça as três conversões avançarem ao mesmo tempo. O que você mudaria neste servidor?","Make all three conversions progress at once. What would you change on this server?");
     if(goal.textContent!==message)goal.textContent=message;
-    button("pause").hidden=done();
-    button("pause").innerHTML=paused?icon("play")+t("Continuar","Continue"):icon("pause")+t("Pausar","Pause");
-    button("batch").hidden=!done();
+    $("#lab-repeat").checked=repeat;
+    button("pause").hidden=done()&&!repeat;
+    button("pause").classList.toggle("primary",!started||paused);
+    button("pause").innerHTML=!started?icon("play")+t("Iniciar","Start"):paused?icon("play")+t("Continuar","Continue"):icon("pause")+t("Pausar","Pause");
+    button("batch").hidden=!done()||repeat;
     button("batch").classList.add("primary");
     button("inside").innerHTML=icon("find")+(view==="inside"?t("Voltar ao servidor","Back to server"):t("Por baixo dos panos","Under the hood"));
-    button("speak").classList.toggle("primary",!done());
-    meter("cpu",usage+"%",usage,`${tasks.length} / ${cores(model.cores)} ${t("em uso","in use")}`);
-    meter("ram",`3 / ${ram()} GB`,300/ram(),`${free} GB ${t(free===1?"livre":"livres","free")} · ${t("máx.","max.")} 12 GB`);
+    button("speak").classList.toggle("primary",running());
+    monitor();
     root.querySelectorAll(".lab-job").forEach((row,i)=>{
       const n=tasks.indexOf(i);
       row.dataset.active=n!==-1;
@@ -128,7 +161,9 @@
     });
     $(".lab-queue").textContent=(paused?t("Prévia · ","Preview · "):"")+tasks.length+t(" em execução · "," running · ")+
       (rest.length?t("Fila","Queue")+" ("+rest.length+")  "+rest.map(j=>names[j]).join(" / "):t("Fila vazia","Empty queue"));
-    $(".lab-info").textContent=done()?t("Lote concluído. Experimente outro lote com estas peças.","Batch complete. Try another batch with these parts."):
+    $(".lab-info").textContent=!started?t("Monte o servidor e clique em Iniciar. Você pode trocar peças durante a simulação.","Build your server and press Start. Swap parts during the simulation."):
+      cycling()?t("Lote concluído. Próximo lote na sequência.","Batch complete. Next batch queued."):
+      done()?t("Lote concluído. Experimente outro lote com estas peças.","Batch complete. Try another batch with these parts."):
       tasks.length===3?t("Cada resolução tem um núcleo. A CPU pode estar em 100% sem fila.","Each resolution has a core. CPU usage can reach 100% without a queue."):
       ram()>4&&rest.length?t("Já havia RAM livre. As conversões na fila aguardam a CPU.","There was already free RAM. Queued conversions are waiting for CPU time."):
       rest.length?t("Observe quais resoluções avançam a cada intervalo.","Watch which resolutions progress in each interval."):
@@ -146,26 +181,40 @@
       node.style.left=`calc(${100*x}% - ${x*52}px)`;
     });
   }
+  function newBatch(){
+    const next=engine.create(model.cores);
+    next.slots=model.slots.slice();
+    model=next;
+    elapsed=0;
+    reached=paused=false;
+    started=true;
+  }
   function animate(now){
-    if(!model||paused||done()||!visible()||document.hidden)return;
+    if(!model||paused||!started||(done()&&!repeat)||!visible()||document.hidden)return;
     elapsed+=Math.max(0,now-last);
     last=now;
     if(elapsed>=duration){
       elapsed%=duration;
-      if(active().length===3)reached=true;
-      engine.tick(model);
-      const shiftFocus=done()&&document.activeElement===button("pause");
+      if(cycling())newBatch();
+      else{
+        if(active().length===3)reached=true;
+        engine.tick(model);
+      }
+      const shiftFocus=done()&&!repeat&&document.activeElement===button("pause");
       update();
       if(shiftFocus)button("batch").focus();
       window.effects.sound(done()?"finish":"click");
-    } else paint();
-    if(!done())frame=requestAnimationFrame(animate);
+    } else {
+      if(sampleIndex!==Math.floor(elapsed/500))monitor();
+      paint();
+    }
+    if(!done()||repeat)frame=requestAnimationFrame(animate);
   }
   function clock(){
     cancelAnimationFrame(frame);
     window.effects.silence();
     last=performance.now();
-    if(!paused&&visible()&&!done()&&!document.hidden)frame=requestAnimationFrame(animate);
+    if(started&&!paused&&visible()&&(!done()||repeat)&&!document.hidden)frame=requestAnimationFrame(animate);
   }
   function render(){
     drag?.destroy();
@@ -193,6 +242,9 @@
     home=onExit;
     root.hidden=false;
     model=engine.create();
+    started=repeat=false;
+    samples=Array.from({length:41},()=>[0,25]);
+    sampleIndex=0;
     elapsed=0;
     reached=paused=false;
     show("server");
@@ -205,6 +257,16 @@
     root.hidden=true;
     root.replaceChildren();
   }
+  root.addEventListener("change",event=>{
+    if(event.target.id!=="lab-repeat")return;
+    repeat=event.target.checked;
+    if(done()){
+      elapsed=0;
+      paused=false;
+      update();
+      clock();
+    }
+  });
   root.addEventListener("click",event=>{
     const el=event.target.closest("button");
     if(!el||el.disabled)return;
@@ -222,16 +284,13 @@
       case "home":return home();
       case "reset":return start(home);
       case "pause":
-        paused=!paused;
+        paused=started&&!paused;
+        started=true;
         update();
         clock();
         break;
       case "batch":{
-        const next=engine.create(model.cores);
-        next.slots=model.slots.slice();
-        model=next;
-        elapsed=0;
-        reached=paused=false;
+        newBatch();
         feedback();
         update();
         clock();

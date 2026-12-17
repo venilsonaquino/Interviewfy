@@ -62,7 +62,18 @@ async function verifySwapTiming(browser) {
   const progress = () => page.locator("#lab .lab-job b").evaluateAll(nodes => nodes.map(n => parseInt(n.innerText, 10)));
   await click("#challenge2-open");
   await click("#lab-practice");
-  await page.clock.runFor(1490);
+  await page.clock.runFor(1800);
+  assert.deepEqual(await progress(), [0, 0, 0]);
+  await click("[data-lab=pause]");
+  await page.clock.runFor(600);
+  for(const id of ["cpu","ram"]) assert.equal(await page.locator("#lab-"+id).getAttribute("data-high"),"true");
+  const chart = () => page.locator("#lab-cpu polyline").getAttribute("points");
+  const peak = await chart();
+  await click("[data-lab=pause]");
+  await page.clock.runFor(2000);
+  assert.equal(await chart(), peak);
+  await click("[data-lab=pause]");
+  await page.clock.runFor(890);
   await click("[data-part=cpu3]");
   await click("[data-slot=cpu]");
   await page.clock.runFor(1490);
@@ -81,6 +92,19 @@ async function verifySwapTiming(browser) {
   assert.deepEqual(await progress(), [10, 10, 10]);
   await page.clock.runFor(40);
   assert.deepEqual(await progress(), [20, 10, 10]);
+  await click("[data-part=ram4]");
+  await click("[data-slot=r1]");
+  assert.equal(await page.locator("#lab").getAttribute("data-ram"), "8");
+  await click("[data-part=cpu3]");
+  await click("[data-slot=cpu]");
+  await click("#lab-repeat");
+  await page.clock.runFor(13700);
+  assert.deepEqual(await progress(), [100, 100, 100]);
+  await page.clock.runFor(1500);
+  assert.deepEqual(await progress(), [0, 0, 0]);
+  await page.clock.runFor(1500);
+  assert.deepEqual(await progress(), [10, 10, 10]);
+  assert.equal(await page.locator("#lab").getAttribute("data-ram"), "8");
   await page.close();
   console.log("LAB swap timing OK");
 }
@@ -175,8 +199,9 @@ async function run(browser, input, width, height) {
   await cpu(1);
   await ram(4);
   await paused(false);
-  assert.equal(await lab.locator("#lab-ram i").evaluate(el => el.style.width), "75%");
-  assert.match(await lab.locator("#lab-ram strong").innerText(), /3\s*\/\s*4/);
+  assert.equal(await lab.locator("#lab-ram i").evaluate(el => el.style.width), "25%");
+  assert.match(await lab.locator("#lab-ram strong").innerText(), /1\s*\/\s*4/);
+  await action("pause"); // Start
   if (input === "mouse") {
     await verifyScheduler(page);
     await page.waitForFunction(() => document.querySelector("#lab .lab-job b").innerText.includes("10%"));
@@ -207,6 +232,7 @@ async function run(browser, input, width, height) {
     // A tap immediately after dragging a module away must still activate Reset.
     await action("reset");
     await ram(4);
+    await action("pause"); // Start
   }
   await action("pause");
   await paused(true);
@@ -222,6 +248,7 @@ async function run(browser, input, width, height) {
   assert.deepEqual(await progress(), frozen);
   await action("reset");
   await ram(4);
+  await action("pause"); // Start
   await action("pause");
   for (let i = 0; i < 4; i++) await install("ram1", "r" + i);
   await ram(8);

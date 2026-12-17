@@ -54,6 +54,28 @@
 .lab-top button svg, .lab-actions button svg { width: 18px; height: 18px; }
 .lab-actions { margin-top: var(--lab-space); }
 .lab-actions [data-lab="speak"] { margin-left: auto; }
+.lab-controls, .lab-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lab-controls { justify-content: space-between; }
+.lab-controls label {
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--lab-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+#lab-repeat {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--orange);
+}
+#lab-repeat:focus-visible { outline: 2px solid #ffb778; outline-offset: 3px; }
 .lab-goal {
   font-size: clamp(17px, 1.55vw, 23px);
   font-weight: 600;
@@ -73,6 +95,18 @@
   flex-direction: column;
 }
 
+/* A cor do aro acompanha o uso de CPU, inclusive quando a cena está pausada. */
+#lab {
+  --lab-led: #6be6af;
+}
+#lab[data-load="medium"] {
+  --lab-led: #ffae52;
+}
+#lab[data-load="high"] {
+  --lab-led: #ff6872;
+}
+#lab[data-done="true"] { --lab-led: #96adc4; }
+
 /* Placa com trilhas de cobre e parafusos nos quatro cantos. */
 .lab-board {
   position: relative;
@@ -84,8 +118,8 @@
   align-items: center;
   padding: 15px clamp(15px, 2vw, 32px);
   background:
-    radial-gradient(circle at 23% 47%, #31556690, transparent 50%),
-    linear-gradient(145deg, #192c37, #101d27);
+    radial-gradient(ellipse at 33% 50%, #234958, transparent 58%),
+    linear-gradient(145deg, #152f3a, #0b1724);
   border: 2px solid #546779;
   border-radius: 17px;
   box-shadow: inset 0 0 0 5px #192630, inset 0 0 0 6px #40515d, inset 0 0 38px #04090c9e, 0 4px #090c13;
@@ -106,15 +140,19 @@
   background-repeat: no-repeat;
 }
 .lab-board::after {
-  inset: 18px 6%;
+  inset: 19px 6%;
+  --trace: repeating-linear-gradient(to bottom, #9ebecc 0 1px, transparent 1px 6px);
+  --bend: repeating-linear-gradient(45deg, #9ebecc 0 .7px, transparent .7px 4.24px);
   background:
-    radial-gradient(circle at 50% 50%, #dbb481 1.5px, transparent 2px) center / 38px 19px,
-    repeating-linear-gradient(0deg, transparent 0 8px, #b38d5f 8px 9px, transparent 9px 19px),
-    repeating-linear-gradient(45deg, transparent 0 14px, #538191 14px 15px);
+    radial-gradient(circle, #f7c484 0 1.5px, #16242f 2px, transparent 3px) 0 0 / 27px 24px,
+    var(--trace) left / 22% 100% no-repeat,
+    var(--bend) 25% 0 / 12% 100% no-repeat,
+    var(--trace) right / 66% 100% no-repeat;
   opacity: .35;
-  mask-image: linear-gradient(90deg, #0003, black 45%, #0005);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 20px, transparent 20px 30px);
 }
 .lab-cpu-area {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -122,17 +160,58 @@
   min-width: 0;
 }
 .lab-fan {
+  --bolt: radial-gradient(circle, #91a2bb 1px, #0d131f 2px, transparent 3px);
   width: 40%;
   height: auto;
-  filter: drop-shadow(0 4px 4px #05081095);
+  border-radius: 12%;
+  background:
+    var(--bolt) top left / 15% 15% no-repeat,
+    var(--bolt) top right / 15% 15% no-repeat,
+    var(--bolt) bottom left / 15% 15% no-repeat,
+    var(--bolt) bottom right / 15% 15% no-repeat,
+    linear-gradient(130deg, #3a4c5f, #131f2c);
+  box-shadow: inset 0 0 0 1px #627690, 0 4px 9px #050810b0;
+  pointer-events: none;
 }
+.lab-fan > circle:nth-child(2) {
+  stroke: var(--lab-led);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px var(--lab-led));
+}
+.lab-fan > circle:last-child { fill: var(--lab-led); }
+.lab-fan path { fill: #46576e; stroke: #8094ae; }
 .lab-fan g {
   transform-origin: center;
-  animation: lab-spin 4s linear infinite;
+  animation: lab-spin 5s linear infinite;
 }
 @keyframes lab-spin { to { transform: rotate(1turn); } }
+#lab:not([data-running="true"]) .lab-fan g { animation-play-state: paused; }
+/* Três LEDs no suporte do processador, fora da área de encaixe. */
+.lab-cpu-area::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  top: -21px;
+  width: 8px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--lab-led);
+  box-shadow: 13px 0 #273c49, 26px 0 #273c49;
+  filter: drop-shadow(0 0 4px var(--lab-led));
+  pointer-events: none;
+}
+#lab[data-load="medium"] .lab-cpu-area::before {
+  box-shadow: 13px 0 var(--lab-led), 26px 0 #273c49;
+}
+#lab[data-load="high"] .lab-cpu-area::before {
+  box-shadow: 13px 0 var(--lab-led), 26px 0 var(--lab-led);
+}
+#lab[data-running="true"] .lab-cpu-area::before {
+  animation: lab-activity 1.6s ease-in-out infinite alternate;
+}
+@keyframes lab-activity { to { opacity: .65; } }
 @media (prefers-reduced-motion: reduce) {
-  .lab-fan g { animation: none; }
+  .lab-fan g, #lab[data-running="true"] .lab-cpu-area::before { animation: none; }
 }
 #lab:is([data-paused="true"], [data-done="true"]) .lab-fan g { animation-play-state: paused; }
 .lab-piece, .lab-fan { stroke: none; stroke-width: 1; }
@@ -172,6 +251,11 @@
   box-shadow: 0 0 0 3px #111923, 0 0 0 4px #78818e, 0 7px 12px #091017;
 }
 #lab [data-slot="cpu"] .lab-piece { width: 85%; height: 78px; }
+#lab [data-slot="cpu"].lab-over {
+  border-color: var(--green);
+  background: linear-gradient(145deg, #21594e, #132634);
+}
+#lab .lab-bank [data-filled="true"]:hover { border-color: var(--orange); }
 .lab-banks { display: grid; gap: 5px; }
 .lab-bank { display: flex; gap: 4px; min-width: 0; }
 #lab .lab-bank [data-slot] {
@@ -184,8 +268,12 @@
 #lab [data-slot][data-filled="false"] {
   border-style: dashed;
   color: #c1d0dd;
-  background: linear-gradient(#0e1c27 43%, #3b3830 43% 55%, #050b10 55% 61%, #0e1c27 61%) center / 52% 100% no-repeat, #0e1c27;
+  background:
+    linear-gradient(90deg, #8393a1 6%, transparent 6% 94%, #8393a1 94%) center / 60% 40% no-repeat,
+    repeating-linear-gradient(90deg, #d0a45a 0 2px, #342b20 2px 4px) center / 55% 4px no-repeat,
+    linear-gradient(#050910, #213347) center / 58% 12px no-repeat, #0e1c27;
 }
+#lab [data-slot][data-filled="false"]:has(.lab-silhouette) { background: #153b37; }
 #lab [data-slot][data-filled="false"] strong { font-size: 20px; }
 #lab .lab-bank [data-slot] strong { white-space: nowrap; }
 .lab-bank .lab-piece, #lab [data-part^="ram"] .lab-piece { width: 44%; height: 32px; }
@@ -204,6 +292,7 @@
   min-height: 46px;
   padding: 6px;
   text-align: center;
+  text-wrap: balance;
   font-weight: 600;
   font-size: 15px;
   color: #ffd09e;
@@ -282,8 +371,45 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  background: #a2aec4;
+}
+#lab[data-running="true"] .lab-monitor h3::before {
   background: var(--green);
   box-shadow: 0 0 10px #6be6af80;
+}
+.lab-phase {
+  margin-left: auto;
+  color: var(--lab-muted);
+  font: 600 14px var(--mono);
+}
+#lab[data-running="true"] .lab-phase { color: var(--green); }
+.lab-meters em {
+  display: none;
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--job);
+}
+.lab-meters [data-high="true"] em { display: inline; }
+.lab-chart {
+  display: block;
+  width: 100%;
+  height: 35px;
+  margin-top: 6px;
+  padding-block: 2px;
+  background:
+    repeating-linear-gradient(90deg, #53637e33 0 1px, transparent 1px 10%),
+    repeating-linear-gradient(#53637e33 0 1px, transparent 1px 33.33%), #101520;
+  border-radius: 4px;
+}
+.lab-chart polygon {
+  stroke: none;
+  fill: var(--job);
+  fill-opacity: .18;
+}
+.lab-chart polyline {
+  stroke: var(--job);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
 }
 .lab-meters {
   display: grid;
@@ -292,6 +418,7 @@
 }
 .lab-meters > div { --job: var(--orange); }
 .lab-meters #lab-ram { --job: #8abaff; }
+.lab-meters :is(#lab-cpu, #lab-ram)[data-high="true"] { --job: #ff7980; }
 .lab-meters span, .lab-meters strong, .lab-meters small { display: block; }
 .lab-meters span, .lab-meters small, .lab-job span, .lab-queue {
   font-size: 14px;
@@ -336,6 +463,7 @@
 .lab-queue { font-weight: 600; }
 .lab-info {
   margin: 0;
+  min-height: calc(2lh + 20px);
   padding: 10px 12px;
   background: #0d121c;
   border-radius: 9px;
@@ -347,7 +475,9 @@
 .lab-info:empty { display: none; }
 
 @media (max-width: 1010px) {
-  .lab-fan { display: none; }
+  .lab-cpu-area { flex-direction: column; gap: 9px; }
+  .lab-fan { width: 48px; }
+  .lab-cpu-area::before { top: auto; bottom: 21px; left: calc(50% - 40px); transform: rotate(90deg) translateX(-13px); }
   .lab-board { grid-template-columns: 36% 1fr; gap: 5%; }
   #lab :is([data-part], .lab-ghost:not(:has(> span))) { flex-direction: column; gap: 4px; }
   #lab :is([data-part], .lab-ghost:not(:has(> span))) .lab-piece { height: 34px; width: 90%; }
@@ -363,6 +493,13 @@
   .lab-actions button { flex: 1 1 auto; }
 }
 @media (max-width: 560px) {
+  .lab-controls { display: block; margin-bottom: 5px; }
+  .lab-controls .lab-goal { margin-bottom: 0; }
+  .lab-controls label { min-height: 40px; }
+  .lab-monitor h3 { font-size: 16px; gap: 6px; }
+  .lab-phase { font-size: 13px; }
+  .lab-meters small { min-height: 2lh; }
+  .lab-info { min-height: calc(3lh + 20px); }
   #lab { width: calc(100% - 20px); --lab-space: 12px; }
   .lab-top { display: grid; grid-template-columns: 2fr 3fr; gap: 4px 8px; }
   .lab-top h2 { font-size: 20px; grid-column: 1 / -1; grid-row: 2; }
@@ -374,7 +511,7 @@
   .lab-goal { font-size: 16px; min-height: 3lh; margin: 8px 0; }
   .lab-board { padding: 14px 10px; gap: 4%; grid-template-columns: 32% minmax(0, 1fr); }
   .lab-banks { gap: 4px; }
-  #lab [data-slot="cpu"] { font-size: 13px; }
+  #lab [data-slot="cpu"] { font-size: 13px; padding-block: 5px; gap: 4px; }
   #lab [data-slot="cpu"] .lab-piece { height: 62px; }
   #lab .lab-bank [data-slot] { min-height: 41px; font-size: 13px; }
   .lab-feedback { min-height: 50px; font-size: 14px; }
@@ -384,7 +521,7 @@
   #lab [data-part] { font-size: 13px; min-height: 57px; }
   #lab [data-part] .lab-piece { height: 29px; }
   .lab-monitor { padding: 12px; }
-  .lab-meters strong { font-size: 18px; }
+  .lab-meters strong { font-size: 16px; }
   .lab-meters span, .lab-meters small, .lab-job span { font-size: 13px; }
   .lab-actions button { min-width: calc(50% - 4px); }
 }
