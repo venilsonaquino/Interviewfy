@@ -88,6 +88,7 @@
       const previous = hold;
       if (previous?.scrollFrame) cancelAnimationFrame(previous.scrollFrame);
       hold = null;
+      previous?.ghost?.classList.remove("lab-dragging");
       if (previous?.id != null && previous.origin.hasPointerCapture(previous.id)) {
         suppress = previous.id;
         previous.origin.releasePointerCapture(previous.id);
@@ -114,7 +115,10 @@
     function begin(origin, pointer) {
       const source = key(origin);
       hold = { origin, source, id: pointer?.pointerId, x: pointer?.clientX, y: pointer?.clientY };
-      if (pointer) hold.ghost = copy(origin);
+      if (pointer) {
+        hold.ghost = copy(origin);
+        hold.ghost.classList.add("lab-dragging");
+      }
       origin.classList.add("lab-held");
       for (const el of root.querySelectorAll(targets)) {
         el.classList.toggle("lab-compatible", inspect(source, destination(el)).ok);
@@ -125,11 +129,11 @@
       if (el === hold.over) return;
       clearPreview();
       hold.over = el;
-      if (hold.ghost) hold.ghost.style.opacity = el?.dataset.slot ? ".32" : ".9";
+      if (hold.ghost) hold.ghost.style.opacity = el?.dataset.slot === "video" ? ".32" : el?.dataset.slot ? ".56" : ".95";
       if (!el) return feedback("");
       const result = inspect(hold.source, destination(el));
       el.classList.add(result.ok ? "lab-over" : "lab-invalid");
-      const piece = hold.origin.querySelector(".lab-piece");
+      const piece = hold.origin.querySelector(el.dataset.slot === "video" ? "svg" : ".lab-piece");
       if (result.ok && el.dataset.slot && piece) {
         const silhouette = piece.cloneNode(true);
         silhouette.classList.add("lab-silhouette");
@@ -139,12 +143,13 @@
         el.insertBefore(silhouette, el.querySelector("strong"));
         hold.silhouette = silhouette;
       }
-      feedback(result.text);
+      feedback(result.text, destination(el) === "video");
     }
 
     function select(origin) {
       begin(origin);
-      const fallback = hold.source.startsWith("cpu") ? '[data-slot="cpu"]' :
+      const fallback = hold.source.startsWith("video") ? '[data-slot="video"]' :
+        hold.source.startsWith("cpu") ? '[data-slot="cpu"]' :
         hold.source.startsWith("ram") ? '[data-slot="r0"]' : "[data-bench]";
       const target = root.querySelector('.lab-compatible[data-filled="false"]') ||
         root.querySelector(".lab-compatible") || root.querySelector(fallback);
@@ -171,8 +176,8 @@
         root.querySelector('[data-part="'+(cpu?"cpu":"ram")+slot.dataset.value+'"]');
       commit(source, target);
       travel(retiring, home || root.querySelector("[data-bench]"));
-      travel(ghost, removing && home ? home : el);
-      pulse(slot, root.querySelector(cpu ? "#lab-cpu" : "#lab-ram"));
+      travel(ghost || (target === "video" ? copy(origin) : null), removing && home ? home : el);
+      pulse(slot, root.querySelector(target === "video" ? "#lab-cards" : cpu ? "#lab-cpu" : "#lab-ram"));
       slot.focus({ preventScroll: true });
     }
 
@@ -257,6 +262,14 @@
       if (e.key === "Escape") {
         e.preventDefault();
         abort(true);
+      } else if (hold.id == null && hold.source.startsWith("ram") &&
+        ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) {
+        const banks=[...root.querySelectorAll('[data-slot^="r"]')];
+        const index=banks.indexOf(e.target);
+        if(index===-1) return;
+        e.preventDefault();
+        const direction=["ArrowLeft","ArrowUp"].includes(e.key)?-1:1;
+        banks[(index+direction+banks.length)%banks.length].focus();
       } else if (hold.id == null && e.target.matches("[data-bench]") && ["Enter"," "].includes(e.key)) {
         e.preventDefault();
         drop(e.target);
