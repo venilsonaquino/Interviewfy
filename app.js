@@ -75,6 +75,7 @@
   let furthest = 0;
   let pending = null;
   let currentHint = "";
+  let presentationTopic = "shopping";
 
   function render(hint = "", resuming = false) {
     currentHint = hint;
@@ -153,6 +154,10 @@
   function switchMode(mode) {
     pending?.abort();
     pending = null;
+    if (document.body.dataset.mode === "presentation") {
+      window.presentation.stop();
+      window.languages.setPresentation(false);
+    }
     if (document.body.dataset.mode === "challenge2") {
       window.challenge2.stop();
       window.lab.stop();
@@ -167,9 +172,19 @@
 
   function menu() {
     const fromChallenge = document.body.dataset.mode === "challenge2";
+    const fromPresentation = document.body.dataset.mode === "presentation";
     switchMode("menu");
     window.scene.menu();
     if (fromChallenge) document.getElementById("challenge2-open").focus();
+    if (fromPresentation) document.getElementById(presentationTopic === "phishing" ? "phishing-open" : "presentation-open").focus();
+  }
+
+  function present(topic) {
+    switchMode("presentation");
+    presentationTopic = topic;
+    window.languages.setPresentation(true);
+    document.querySelector(".opening").hidden = true;
+    window.presentation.start(topic);
   }
 
   function challenges() {
@@ -183,6 +198,9 @@
     window.scrollTo(0, 0);
   }
   document.getElementById("challenge2-open").addEventListener("click", challenges);
+  document.getElementById("presentation-open").addEventListener("click", () => present("shopping"));
+  document.getElementById("phishing-open").addEventListener("click", () => present("phishing"));
+  document.getElementById("presentation-exit").addEventListener("click", menu);
   document.getElementById("lab-exit").addEventListener("click", menu);
   document.getElementById("lab-practice").addEventListener("click", () => {
     document.getElementById("lab-menu").hidden = true;

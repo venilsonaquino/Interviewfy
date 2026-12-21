@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="desafio2.css">
   <link rel="stylesheet" href="lab.css">
   <link rel="stylesheet" href="lab-views.css">
+  <link rel="stylesheet" href="presentation.css">
+  <link rel="stylesheet" href="phishing.css">
   <script defer src="languages.js"></script>
   <script defer src="effects.js"></script>
   <script defer src="scene.js"></script>
@@ -24,6 +26,8 @@
   <script defer src="lab-drag.js"></script>
   <script defer src="lab-view.js"></script>
   <script defer src="lab.js"></script>
+  <script defer src="phishing.js"></script>
+  <script defer src="presentation.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body data-mode="menu" data-step="intro">
@@ -53,6 +57,7 @@
       Interviewfy
     </div>
     <div class="crumb"><strong>Desafio 1</strong><span>/</span>Programador JR</div>
+    <div class="crumb presentation-crumb" lang="en-US"><strong>Class presentation</strong></div>
     <div class="tools">
       <div class="language-picker">
         <select id="language" aria-label="Idioma" title="Idioma">
@@ -106,8 +111,35 @@
           <strong>Desafio 2</strong><span>Preveja e rode</span>
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </button>
+        <button id="presentation-open">
+          <svg aria-hidden="true"><use href="#lock"/></svg>
+          <span><strong>Apresentação em inglês</strong><small lang="en-US">How safe is online shopping?</small></span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <button id="phishing-open">
+          <svg aria-hidden="true"><use href="#find"/></svg>
+          <span><strong>Simulação de phishing em inglês</strong><small lang="en-US">How do hackers steal passwords?</small></span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
       </div>
       <button class="primary" id="enter" data-choice="enter" hidden>Pressionar Enter <svg><use href="#return"/></svg></button>
+    </section>
+    <section id="presentation" aria-labelledby="presentation-title" lang="en-US" hidden>
+      <nav class="presentation-nav" aria-label="Presentation navigation">
+        <button id="presentation-exit"><svg class="reverse" aria-hidden="true"><use href="#arrow"/></svg>Home</button>
+        <div id="presentation-chapters" role="group" aria-label="Slides"></div>
+        <span id="presentation-count"></span>
+      </nav>
+      <article class="presentation-slide" aria-labelledby="presentation-title">
+        <h1 id="presentation-title" tabindex="-1"></h1>
+        <div id="presentation-stage"></div>
+        <p id="presentation-caption"></p>
+      </article>
+      <div class="presentation-controls">
+        <button class="player-button" id="presentation-back"><svg class="reverse" aria-hidden="true"><use href="#arrow"/></svg>Previous</button>
+        <button class="player-button" id="presentation-replay"><svg aria-hidden="true"><use href="#replay"/></svg>Replay</button>
+        <button class="primary" id="presentation-next">Next <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
     </section>
     <section id="challenge2" aria-labelledby="d2-title" hidden></section>
     <section id="lab-menu" hidden>

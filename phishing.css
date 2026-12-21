@@ -1,0 +1,123 @@
+#presentation[data-topic="phishing"] {
+  --ph-gold: #ffd39a;
+  --ph-blue: #8dbfff;
+}
+#presentation[data-topic="phishing"] .presentation-slide { gap: clamp(10px, 2vh, 24px); }
+#presentation[data-topic="phishing"] #presentation-caption { font-size: clamp(18px, min(2vw, 3.2vh), 26px); }
+.ph-intro, .ph-clues { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(24px, 5vw, 65px); align-items: center; width: min(100%, 900px); }
+.ph-message { width: 100%; background: #222630; border: 1px solid #536078; border-radius: 15px; box-shadow: 0 15px 40px #0005; overflow: hidden; }
+.ph-message-top { display: flex; align-items: center; gap: 12px; padding: 14px; background: #29303d; }
+.ph-message-top > div { display: grid; gap: 3px; min-width: 0; }
+.ph-message-top b { font-size: 1em; }
+.ph-message-top small { color: #bec7d8; font: 500 .66em var(--mono); overflow-wrap: anywhere; }
+.ph-envelope { display: grid; place-items: center; flex: none; width: 42px; height: 42px; color: #d3e2ff; background: #394d70; border-radius: 50%; font-size: 26px; }
+.ph-time { margin-left: auto; font-size: .65em; color: #a7b2c5; }
+.ph-message-body { display: grid; gap: 12px; padding: clamp(14px, 2.2vw, 27px); }
+.ph-message-body > strong { color: #f5f6fb; font-size: 1.04em; }
+.ph-message-body p { font-size: .86em; line-height: 1.45; margin: 0; }
+.ph-message-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; border-radius: 7px; color: #e9f1ff; background: #385e91; font-weight: 650; font-size: .82em; }
+.ph-message-body small { font: 500 .67em var(--mono); color: #c4d2e7; overflow-wrap: anywhere; }
+.ph-example { text-align: center; padding: 8px; border-top: 1px solid #3e4655; color: #c1c8d6; font-size: .67em; }
+.ph-question { display: grid; justify-items: center; gap: 15px; text-align: center; font-size: clamp(25px, 3.8vw, 46px); }
+.ph-question > span { display: grid; place-items: center; width: clamp(85px, 12vw, 140px); aspect-ratio: 1; background: #3a3023; border: 2px solid #b48b55; border-radius: 50%; color: var(--ph-gold); font-size: clamp(55px, 7vw, 92px); font-weight: 750; box-shadow: 0 0 35px #ffc27722; }
+.ph-clue-panel { display: grid; gap: 14px; justify-items: start; }
+.ph-action { font-size: clamp(15px, 1.4vw, 20px); justify-content: center; min-height: 44px; padding: 9px 16px; border-radius: 10px; }
+.ph-action:disabled { opacity: .6; cursor: default; }
+.ph-clue-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; width: 100%; }
+.ph-clue-list li { display: grid; gap: 3px; border-left: 3px solid var(--ph-gold); background: #312a24; border-radius: 0 8px 8px 0; padding: 9px 13px; animation: p-reveal .3s both; }
+.ph-clue-list b { color: var(--ph-gold); font-size: .86em; }
+.ph-clue-list span { color: #f0dfc7; font-size: .8em; line-height: 1.3; }
+.ph-marked .ph-message-top small, .ph-marked .ph-message-body strong, .ph-marked .ph-message-body small { color: var(--ph-gold); text-decoration: underline; text-underline-offset: 3px; }
+.ph-marked .ph-message-link { outline: 2px solid var(--ph-gold); }
+
+.ph-compare { width: min(100%, 980px); display: grid; gap: clamp(9px, 1.6vh, 16px); }
+.ph-known { margin: 0; text-align: center; font-size: .83em; }
+.ph-known strong { color: var(--ph-blue); font-family: var(--mono); white-space: normal; }
+.ph-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 3vw, 32px); }
+.ph-site { display: grid; gap: 7px; min-width: 0; }
+.ph-site-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .82em; font-weight: 700; }
+.ph-verdict { font-size: .9em; }
+.ph-site .p-browser { width: 100%; transition: border-color .2s; }
+.ph-address { display: flex; align-items: center; gap: 7px; padding: 9px 11px; background: #191d26; font: 500 clamp(12px, 1.6vw, 20px) var(--mono); color: #c6ccda; overflow-wrap: anywhere; }
+.ph-address svg { width: 19px; height: 19px; color: #8ad7b1; }
+.ph-address b { font-weight: 650; color: #f3f5fb; }
+.ph-login { display: grid; justify-items: stretch; gap: 7px; padding: clamp(10px, 1.8vh, 17px) clamp(14px, 4vw, 56px); background: #e8edf5; color: #202c3c; text-align: center; }
+.ph-bank { display: flex; align-items: center; justify-content: center; gap: 7px; color: #31568a; font-size: .75em; white-space: normal; }
+.ph-bank span { color: white; font-weight: 750; font-size: .9em; background: #31568a; padding: 4px 5px; border-radius: 5px; }
+.ph-login > strong { font-size: .9em; }
+.ph-fake-field { border: 1px solid #aeb9ca; border-radius: 5px; color: #5b687a; background: #f7f9fd; font-size: .67em; text-align: left; padding: 6px 9px; }
+.ph-fake-submit { background: #31568a; color: white; border-radius: 5px; font-weight: 650; font-size: .68em; padding: 7px; }
+.ph-choose { width: 100%; min-height: 39px; font-size: .78em; padding: 7px 10px; }
+.ph-site[data-verdict="real"] .ph-verdict, .ph-site[data-verdict="real"] .ph-address b { color: var(--p-green); }
+.ph-site[data-verdict="fake"] .ph-verdict, .ph-site[data-verdict="fake"] .ph-address b { color: var(--p-red); }
+.ph-site[data-verdict="real"] .p-browser { border-color: var(--p-green); }
+.ph-site[data-verdict="fake"] .p-browser { border-color: var(--p-red); }
+.ph-feedback, .ph-demo-status { margin: 0; text-align: center; line-height: 1.4; font-weight: 600; font-size: .82em; color: #ccd1de; min-height: 1.5em; text-wrap: balance; }
+.ph-feedback[data-result="correct"] { color: var(--p-green); }
+.ph-feedback[data-result="wrong"] { color: var(--ph-gold); }
+.ph-choose[data-result="correct"], .ph-choice[data-result="correct"] { color: var(--p-green); border-color: var(--p-green); background: #1d3831; }
+.ph-choose[data-result="wrong"], .ph-choice[data-result="wrong"] { color: var(--ph-gold); border-color: var(--ph-gold); background: #382d22; }
+
+.ph-demo { display: grid; gap: clamp(14px, 3vh, 26px); justify-items: center; width: min(100%, 980px); }
+.ph-demo-path { display: grid; grid-template-columns: minmax(0, 1fr) minmax(65px, .7fr) minmax(0, 1fr); align-items: center; gap: clamp(10px, 2vw, 25px); width: 100%; }
+.ph-demo-device { display: grid; justify-items: center; gap: 10px; min-width: 0; text-align: center; }
+.ph-demo-device > b { font-size: .92em; }
+.ph-demo-data { display: grid; gap: 12px; padding: clamp(14px, 3vw, 32px) 10px; background: #292e3a; }
+.ph-demo-data small, .ph-stolen small { font-size: .72em; color: #d5dce9; }
+.ph-demo-data code, .ph-stolen code { letter-spacing: .06em; font: 700 clamp(14px, 2vw, 25px) var(--mono); overflow-wrap: anywhere; }
+.ph-demo-route { display: grid; gap: 8px; justify-items: center; color: #9fafc6; font-size: .78em; }
+.ph-demo-wire { display: flex; align-items: center; width: 100%; height: 46px; position: relative; }
+.ph-demo-wire::before { content: ""; width: 100%; height: 2px; background: #717e98; }
+.ph-demo-wire > svg { margin-left: -5px; width: 25px; height: 25px; }
+.ph-demo-packet { display: none; position: absolute; top: 0; left: 0; width: 42px; height: 42px; place-items: center; background: #3a3023; color: var(--ph-gold); border: 1px solid #b48b55; border-radius: 8px; }
+.ph-running .ph-demo-packet { display: grid; animation: ph-send 1.1s ease-in-out both; }
+@keyframes ph-send { to { left: calc(100% - 42px); } }
+.ph-attacker { display: grid; gap: 8px; justify-items: center; width: 100%; min-height: 126px; background: #2e252a; border: 1px solid #8e676c; border-radius: 13px; padding: 13px; }
+.ph-attacker > span { display: grid; place-items: center; width: 40px; height: 40px; background: #52333a; color: var(--p-red); border-radius: 50%; }
+.ph-attacker > b { color: var(--p-red); font-size: .92em; }
+.ph-stolen { display: grid; gap: 6px; justify-items: center; color: var(--p-red); animation: p-reveal .4s 1.1s both; }
+.ph-waiting { font-size: .72em; color: #c6b8bf; }
+.ph-running .ph-demo-status { animation: p-reveal .4s 1.1s both; }
+.ph-decision { width: min(100%, 800px); display: grid; gap: clamp(14px, 3vh, 28px); text-align: center; }
+.ph-decision-question { margin: 0; font-size: 1.02em; text-wrap: balance; }
+.ph-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ph-choice { background: #232a37; border: 1px solid #596783; border-radius: 14px; display: grid; justify-items: center; align-content: center; gap: 15px; padding: clamp(18px, 3.2vw, 36px) 15px; color: #eef1f7; font-size: .95em; line-height: 1.25; }
+.ph-choice:hover { border-color: var(--ph-blue); }
+.ph-choice svg { width: 38px; height: 38px; color: var(--ph-blue); }
+
+@media (max-width: 700px) {
+  .ph-intro, .ph-clues { grid-template-columns: 1fr; gap: 16px; width: min(100%, 460px); }
+  .ph-question { display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .ph-question > span { width: 46px; font-size: 32px; }
+  .ph-message-body { gap: 8px; }
+  .ph-message-top { padding: 10px; }
+  .ph-clue-panel { justify-items: center; gap: 9px; }
+  .ph-clue-list { gap: 5px; }
+  .ph-clue-list li { padding: 7px 10px; }
+  .ph-login { padding: 9px 8px; }
+  .ph-address { padding: 7px 5px; font-size: clamp(10px, 2.5vw, 15px); gap: 4px; }
+  .ph-address svg { width: 14px; height: 14px; }
+  .ph-site .p-browser-bar { padding: 0 7px; gap: 3px; font-size: 10px; height: 28px; }
+  .ph-site .p-browser-bar i { width: 6px; height: 6px; }
+  .ph-attacker { padding: 8px 5px; }
+}
+@media (max-width: 430px) {
+  .ph-sites { gap: 7px; }
+  .ph-bank { font-size: 10px; gap: 3px; }
+  .ph-fake-field { padding: 5px; font-size: 11px; }
+  .ph-site-label { font-size: 13px; }
+  .ph-demo-path { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 6px; }
+  .ph-demo-packet { width: 30px; height: 30px; top: 8px; }
+  .ph-running .ph-demo-packet { animation-name: ph-send-small; }
+  @keyframes ph-send-small { to { left: calc(100% - 30px); } }
+  .ph-demo-device .p-browser-bar { font-size: 10px; padding: 0 5px; gap: 3px; }
+  .ph-demo-device .p-browser-bar i { width: 5px; height: 5px; }
+  .ph-decisions { gap: 8px; }
+  .ph-choice { padding: 15px 8px; }
+}
+@media (max-height: 650px) and (min-width: 701px) {
+  .ph-login { gap: 5px; padding-block: 8px; }
+  .ph-fake-field, .ph-fake-submit { padding-block: 4px; }
+  .ph-address { padding-block: 5px; }
+  .ph-message-body { padding-block: 12px; }
+}

@@ -3,6 +3,8 @@
 
   // Each row pairs the original UI copy with its US English equivalent.
   const messages = [
+    ["Apresentação em inglês", "English presentation"],
+    ["Simulação de phishing em inglês", "English phishing simulation"],
     ["Concorrência e paralelismo", "Concurrency and parallelism"],
     ["Assuma o servidor", "Take control of the server"],
     ["Compare a busca de preços com a conversão de um vídeo.", "Compare price searches with video conversion."],
@@ -213,6 +215,7 @@
   const storageKey = "interviewfy.language";
   const attributes = ["title", "aria-label"];
   let language = "pt-BR";
+  let presentation = false;
   try {
     if (localStorage.getItem(storageKey) === "en-US") language = "en-US";
   } catch {
@@ -220,10 +223,11 @@
   }
 
   function translate(value) {
+    const activeLanguage = presentation ? "en-US" : language;
     const key = value.trim();
     // Frozen timers have no playback tick to refresh their decimal separator.
-    if (/^\d+[.,]\d s$/.test(key)) return value.replace(/[.,]/, language === "pt-BR" ? "," : ".");
-    const replacement = catalogs[language].get(key);
+    if (/^\d+[.,]\d s$/.test(key)) return value.replace(/[.,]/, activeLanguage === "pt-BR" ? "," : ".");
+    const replacement = catalogs[activeLanguage].get(key);
     if (!replacement) return value;
     // The English question uses spaces where Portuguese uses commas.
     if (key.startsWith(",")) return " " + replacement + value.slice(key.length);
@@ -232,6 +236,8 @@
   }
 
   function localize(node) {
+    const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (element?.closest('[lang="en-US"]:not(html)')) return;
     if (node.nodeType === Node.TEXT_NODE) {
       const translated = translate(node.data);
       if (node.data !== translated) node.data = translated;
@@ -258,7 +264,7 @@
   function applyLanguage() {
     observer.disconnect();
     selector.value = language;
-    document.documentElement.lang = language;
+    document.documentElement.lang = presentation ? "en-US" : language;
     localize(document.documentElement);
     observer.observe(document.documentElement, {
       subtree: true, childList: true, characterData: true, attributeFilter: attributes
@@ -274,5 +280,11 @@
       // Keep the in-memory selection for this session.
     }
   });
+  window.languages = {
+    setPresentation(active) {
+      presentation = active;
+      applyLanguage();
+    }
+  };
   applyLanguage();
 })();
