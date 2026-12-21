@@ -5,7 +5,8 @@
 | Modo | Situação | Experiência |
 | --- | --- | --- |
 | Aprender — Preveja e rode | Implementado e aprovado por PO, Design e QA em 16/12/2026 | Prever e assistir à comparação entre consultas e conversões. |
-| Praticar — Assuma o servidor | Implementado e aprovado por PO, Design e QA em 17/12/2026 | Manipular componentes de um servidor simulado, observar a execução e explicar o gargalo. |
+| Praticar — laboratório inicial | Implementado e aprovado por PO, Design e QA em 17/12/2026 | Manipular componentes de um servidor simulado, observar a execução e explicar o gargalo. |
+| Praticar — Missão e Livre | Implementado. Cinco correções do QA exploratório aprovadas pelo PO, UX/UI e QA após reteste independente. | Arrastar vídeos, variar a demanda e investigar a fila. |
 
 ## Aprender · Jornada aprovada
 
@@ -15,96 +16,168 @@ No ComparaJá, a busca por “fone bluetooth” consulta Amazon, Mercado Livre e
 
 A segunda previsão precede a conversão de um vídeo em 480p, 720p e 1080p. A fita mostra a alternância em um núcleo e, depois, três trilhas simultâneas. A pergunta oral compara os dois exemplos. A conferência permite rever isoladamente as cenas 3, 5 e 6 e recuperar foco e rolagem. As previsões aguardam comando, sem cronômetro de resposta. A pausa, a retomada e a repetição continuam disponíveis. Consulte o [roteiro aprovado de nove quadros, incluindo a adaptação para celular](../output/pdf/03-Interviewfy-Preveja-e-rode.pdf).
 
-## Praticar · Assuma o servidor
+## Praticar · Assuma o servidor — Missão e Livre
 
-### História e objetivo
+O modo **Praticar** já abre a escolha entre **Missão** e **Livre**. Os critérios abaixo descrevem essa implementação. Os registros históricos ao final se referem às versões anteriores.
 
-Como pessoa que se prepara para uma entrevista, quero testar mudanças de memória e processador enquanto o serviço converte um vídeo, para descobrir qual recurso limita a execução e justificar minha decisão com o que observei.
+**História** — Como candidato a uma vaga de programação, quero enviar vídeos a um servidor, observar o trabalho que se acumula e experimentar componentes para explicar quando há espera por CPU e por que um pico de 100% pode coexistir com fila vazia.
 
-**Missão visível na entrada** — “Faça as três conversões avançarem ao mesmo tempo. O que você mudaria neste servidor?”
+**Fonte** — O [recorte de 06:40 a 09:25](https://youtu.be/b_yP7fhGwK8?t=400) contrasta consultas independentes com processamento de vídeo. O laboratório parte de 08:22–09:25, com 480p, 720p e 1080p, alternância em um núcleo e execução simultânea em três. Os percentuais da cena são um instante. Múltiplos vídeos, demais CPUs, RAM, fases, tempos, cores, limites, missões e regras de fila são propostas de simulação. Exibir “Simulação didática” no monitor. Sem upload, telemetria real, estimativa de desempenho ou instruções para trocar hardware físico em funcionamento.
 
-A missão é atingida quando as três resoluções recebem processamento no mesmo intervalo. Destacar as três trilhas desse instante e oferecer **Comparar** e **Ensaiar resposta**. A pessoa pode continuar experimentando, inclusive desfazer a configuração. Se a condição deixar de valer, o monitor volta a indicar o estado atual. Não há sequência obrigatória de tentativas, nota ou penalidade.
+### Tela 1 · Escolha a experiência
 
-### Origem e limites do modelo
+**Desafio 2 → Praticar** abre duas opções com o mesmo destaque. **Missão** oferece cinco desafios em sequência. **Livre** abre a bancada inteira, sem objetivos obrigatórios. A pessoa pode entrar em qualquer modo sem concluir Aprender. No primeiro acesso, o servidor está pronto, com um núcleo, 4 GB, CPU a 0%, 1 GB de RAM em uso e zero vídeos. A primeira instrução é “Arraste um vídeo para dentro do servidor”. Após o encaixe, destacar **Iniciar**. É possível preparar vários envios antes de dar play, conforme o cenário.
 
-- **Do vídeo** — O [recorte de 06:40 a 09:25](https://youtu.be/b_yP7fhGwK8?t=400) compara a espera das lojas com o processamento de vídeo. Em [08:22–09:25](https://youtu.be/b_yP7fhGwK8?t=502), um núcleo alterna entre três conversões e três núcleos podem executá-las simultaneamente. Os valores de 60%, 60% e 54% em 09:10 registram um instante do exemplo guiado.
-- **Da proposta de produto** — A bancada, a RAM, o processador de dois núcleos, a troca durante a execução, os limites, as filas e a escala de trabalho abaixo são escolhas didáticas para validação. A interface identifica o ambiente como **Simulação**. A troca representa uma mudança lógica na capacidade disponível. Nenhuma peça real é manipulada.
-- **Condição do experimento** — O serviço já dispõe de memória suficiente. Cada conversão pode usar um núcleo por vez e as três são independentes. O modelo considera núcleos equivalentes e carga exclusiva das conversões. A busca de preços fica em Aprender. Evitar preços de peças, tempos reais de conversão, promessa de ganho de velocidade ou regra geral sobre o benefício de RAM.
+**Trocar modo** suspende a sessão e permite voltar ao mesmo ponto. Guardar separadamente as duas sessões enquanto Praticar estiver aberto. **Reiniciar** limpa vídeos, fila e histórico da experiência atual e restaura a configuração inicial da missão corrente ou do Livre. **Voltar ao início** encerra as duas sessões e cancela relógios, gestos, animações e sons.
 
-### O que aparece ao entrar
+### Tela 2 · Bancada, servidor e monitor
 
-O serviço começa em execução. No centro, o servidor mostra o encaixe da CPU e os bancos de memória. A bancada oferece peças reutilizáveis. Ao lado, o monitor identifica a capacidade instalada, o uso por núcleo, a RAM em uso e disponível, as tarefas ativas, as que aguardam CPU e o progresso das três saídas. A legenda curta diz “Segure uma peça e solte no encaixe do servidor”. Disponibilizar também **Pausar**, **Por baixo dos panos**, **Comparar**, **Reiniciar laboratório** e **Voltar ao início**.
+Manter no mesmo campo visual o vídeo que a pessoa segura, a entrada do servidor e o resumo da carga. A bancada contém miniaturas fictícias e reutilizáveis com ícone de reprodução, CPUs de **1, 2, 3, 4, 6 e 8 núcleos** e RAM de **1, 2 e 4 GB**. O gabinete distingue entrada de vídeo, soquete e quatro bancos. O monitor mostra vídeos ativos e entregues, conversões em execução e em espera, uso de CPU, RAM usada, livre e total. Um seletor por vídeo revela as três barras sem ocultar os totais. Capacidade e demanda podem mudar durante a execução.
 
-| Parâmetro proposto | Regra da primeira versão |
-| --- | --- |
-| CPU | Um soquete ocupado inicialmente por uma CPU de 1 núcleo. A bancada oferece CPUs de 1, 2 e 3 núcleos. A nova CPU substitui a instalada. |
-| RAM | 4 GB de base, fixos. Quatro encaixes adicionais e limite total de 12 GB. Módulos de 1, 2 e 4 GB, com repetição do mesmo tamanho. |
-| Memória do serviço | 3 GB em uso durante a execução do lote. A memória disponível é a capacidade instalada menos 3 GB. |
-| Carga | Um lote contém as três resoluções do mesmo vídeo. Cada tarefa precisa de 10 unidades ilustrativas de trabalho. Cada núcleo entrega uma unidade por intervalo discreto a uma tarefa. |
-| Continuidade | Ao concluir um lote, exibir as três confirmações e conservar o resultado para comparação. **Rodar novo lote** inicia as mesmas tarefas em 0% com a configuração atual. Permitir alterar peças também entre lotes. |
+#### Animação prioritária · Da miniatura à entrega
 
-### Gesto principal e retorno visual
+A pessoa deve conseguir apontar onde está seu vídeo, qual resolução está avançando e qual aguarda um núcleo. A bandeja de vídeos fica ao alcance da entrada. No celular, manter visíveis a entrada, o item arrastado e a contagem de tarefas durante o gesto, mesmo se o gráfico completo estiver fora da tela. O foco visual segue sempre o último envio, sem deslocar a área sob o dedo.
 
-1. **Pegar.** Ao segurar uma peça da bancada, uma cópia se eleva e acompanha o ponteiro ou o dedo até o servidor. A peça original continua disponível. Realçar encaixes compatíveis pelo contorno, ícone e nome. Manter o processamento durante o arraste, salvo pausa explícita.
-2. **Experimentar a posição.** Sobre um encaixe livre de RAM, desenhar a silhueta e antecipar o total, por exemplo “5 GB → 7 GB de 12 GB”. Sobre o processador, antecipar “1 núcleo → 3 núcleos”. O monitor continua mostrando a configuração efetiva até a soltura.
-3. **Soltar.** Dentro de um destino válido, alinhar a peça ao encaixe, mostrar o travamento e um pulso até o indicador que mudou. Aplicar a alteração uma única vez ao encaixar. Na substituição de CPU, a anterior recua para a bancada. A próxima distribuição de trabalho usa a nova capacidade e mantém o progresso das tarefas.
-4. **Recusar.** Fora do servidor, em destino incompatível ou ocupado, com capacidade excedida ou ao cancelar, devolver a cópia à bancada. Informar a causa junto ao destino e por texto acessível. Nenhuma alteração parcial. Ao atingir 12 GB, exibir “Limite de 12 GB atingido”. Se os quatro bancos estiverem ocupados antes disso, orientar a retirar um módulo. As peças continuam disponíveis.
-5. **Retirar e testar de novo.** Arrastar um módulo instalado de volta à bancada ou usar **Remover módulo**. Antecipar o total resultante. Soltar fora da bancada restaura a peça no lugar. A memória fixa e a CPU obrigatória permanecem no servidor. Para reduzir núcleos, substituir a CPU por outra menor. Uma tentativa de instalar a mesma CPU informa “Já instalada” e preserva a configuração.
+1. **Segurar.** A miniatura se eleva da bancada com sombra, ganha contorno e acompanha o ponto de contato sem saltar para o centro. A origem continua disponível. Somente a entrada de vídeo se ilumina para esse gesto. O processamento em curso continua.
+2. **Mirar.** A entrada se abre, mostra a silhueta e antecipa “+1 vídeo · +3 conversões”. Ao recuar, a porta fecha e a prévia desaparece. Não alterar a carga antes da soltura.
+3. **Soltar dentro.** A miniatura desliza para dentro, a porta pulsa e o servidor atribui um identificador crescente, por exemplo V2. Um pulso segue até a fila. A miniatura se desdobra em três cartões rotulados V2 · 480p, V2 · 720p e V2 · 1080p, unidos pela mesma identidade visual. Registrar os três uma única vez na soltura. A animação ilustra o estado já registrado.
+4. **Ver a reação.** Em **Pronto**, os cartões ficam em “Preparados” até **Iniciar**. Durante a execução, o envio entra na fila sem novo play. A cada chegada, deslocar os cartões, animar a contagem anterior → atual e marcar o evento no gráfico. Na distribuição, conectar cada cartão atendido ao respectivo núcleo. Se três núcleos estiverem ocupados, o segundo vídeo acrescenta três conversões à fila mesmo com a CPU já em 100%. O destaque migra para a fila, o medidor respeita o teto de 100% e o cooler segue a carga real da simulação.
+5. **Acompanhar a entrega.** Cada passagem deixa um bloco na fita do núcleo e avança a barra correspondente. Uma tarefa incompleta retorna ao fim da fila. Uma concluída recebe um visto. Ao completar as três, reunir as saídas numa miniatura em **Entregues**. Quando o último vídeo termina, desacelerar a ventoinha, esvaziar a fila, retornar ao repouso e preservar os resultados.
+6. **Cancelar.** Soltura fora do alvo, peça incompatível, Esc ou perda de captura devolvem a cópia à origem. Explicar o motivo em texto, sem pulso de sucesso, duplicação ou alteração de carga. Aceitar um gesto por vez. Envios consecutivos válidos têm identidades distintas, ainda que a animação anterior esteja terminando.
 
-**Pausa e cancelamento** — Pausar congela as barras, as trilhas, a fila e o som. Permitir trocar peças em pausa. Atualizar a capacidade e mostrar a prévia da próxima distribuição, mantendo os contadores até **Continuar**. Esc, perda de captura do ponteiro, saída ou abertura de outra vista cancelam um arraste pendente. Tratar um único gesto por vez. Se o lote terminar durante o arraste, a alteração válida fica para o próximo lote.
+**Ritmo sugerido para o protótipo** — Elevar a miniatura em 120 ms, acompanhar o gesto continuamente, encaixar em 180 ms e desdobrar as três saídas em até 300 ms. Ao passar sobre a entrada, a prévia reage mesmo se a pessoa mudar de ideia antes do fim da animação. Cada soltura válida atualiza o estado no mesmo instante. Se outro envio chegar, manter a sequência de identificação e agrupar efeitos visuais sem esconder a nova origem. A simulação nunca espera o fim de um efeito. Ao pausar, congelar as trajetórias de processamento. Ao trocar de vista, preservar envios confirmados e descartar apenas prévias.
 
-### O que muda na execução
+**Hardware** — Repetir o gesto de pegar, prever, soltar e encaixar. Mostrar total anterior e futuro antes de aplicar. Alinhar e travar a peça, devolver a substituída à bancada e ligar o encaixe ao indicador por um pulso. CPU única obrigatória. RAM fixa de 4 GB mais quatro bancos removíveis, máximo de 12 GB. Permitir módulos repetidos, troca direta em banco ocupado e retirada para a bancada ou por botão. Calcular o limite descontando a peça substituída. Explicar capacidade excedida, peça idêntica ou ausência de banco livre para expansão. A RAM já atende à carga modelada. Adicioná-la aumenta a folga e mantém o trabalho por intervalo.
 
-A fila começa em 480p, 720p, 1080p. Em cada intervalo, distribuir as primeiras tarefas prontas entre os núcleos livres, uma tarefa por núcleo. Ao fim do intervalo, acrescentar 10 pontos percentuais a cada tarefa atendida. Retirar as concluídas e enviar as restantes ao fim da fila, na ordem em que foram atendidas. A fila de espera exibida exclui as tarefas em execução. Ao trocar a CPU, preservar a ordem e os percentuais já acumulados. Uma troca nunca duplica o trabalho feito no intervalo corrente.
+### Regras comuns de execução
 
-| Exemplo com lote novo | Primeiro intervalo | Segundo intervalo | O que se observa |
-| --- | --- | --- | --- |
-| 1 núcleo | 10%, 0%, 0% | 10%, 10%, 0% | Uma conversão ativa e duas na fila. |
-| 2 núcleos | 10%, 10%, 0% | 20%, 10%, 10% | Duas ativas e uma na fila. A dupla muda a cada intervalo. |
-| 3 núcleos | 10%, 10%, 10% | 20%, 20%, 20% | Três ativas, sem fila. |
+- Um vídeo aceito gera três tarefas na ordem 480p, 720p e 1080p. Cada uma precisa de dez passagens de 10 pontos percentuais e ocupa no máximo um núcleo por intervalo. Em **Pronto**, mostrar as conversões preparadas, sem contá-las como fila de CPU. Habilitar **Iniciar** com pelo menos um vídeo. Após uma entrega final, o próximo envio manual prepara uma nova rodada. Envios durante um intervalo entram no fim da fila e disputam CPU na próxima distribuição. Não interromper a passagem em curso.
+- **Reservar no início e creditar no fim.** Ao iniciar cada intervalo de 1,5 s, guardar a lista ordenada de tarefas atendidas, no máximo uma por núcleo. Separar essa lista da fila. No fim, creditar apenas as reservadas, retirar as concluídas e recolocar as incompletas depois de quem esperava, na ordem dos núcleos. Redistribuir. A fila conta apenas as conversões aguardando. Uma entrada durante a pausa fica pendente até continuar, sem alterar a lista já reservada. Distinguir a prévia do trabalho efetivamente realizado.
+- Trocar CPU devolve as tarefas em curso à frente na mesma ordem, preserva os percentuais consolidados e inicia um intervalo inteiro com a nova capacidade. Em pausa, apenas prever. RAM e envios adicionais não reiniciam o relógio. **Pausar** durante a execução congela processamento, amostras, deslocamentos de tarefas e som, mantendo a montagem e o envio disponíveis. **Continuar** retoma o tempo restante. Se a CPU mudou, começar o novo intervalo inteiro.
+- O monitor usa três amostras de 0,5 s por intervalo. Para que o experimento seja reproduzível, propõe-se a mesma sequência em cada intervalo. Na **leitura**, a demanda de CPU é de 60% e a RAM em uso é de 2,4 GB. Na **conversão**, 100% e 3,6 GB. Na **gravação**, 70% e 2,8 GB. Multiplicar a demanda de CPU pela fração de núcleos ocupados e arredondar o resultado ao inteiro mais próximo apenas na tela. Em repouso, CPU a 0% e RAM em 1 GB. Para isolar o efeito da CPU, o exercício modela uma área de memória compartilhada e ignora o custo de armazenar a fila. Na mesma fase, mais vídeos podem aumentar o uso de CPU e a fila mesmo sem mudar o uso de RAM.
+- Separar **Uso alto** e **Saúde do servidor**. CPU ou RAM a partir de 90% recebem indicador vermelho e aviso textual no próprio recurso. O servidor mostra **Sem espera** com fila zero, **Em espera** com fila positiva e **Congestionado** após dois intervalos completos consecutivos iniciados com fila positiva e todos os núcleos ocupados. Remover o aviso ao zerar a fila. Não contar pausas, trocas de peças ou amostras como intervalos extras. Em repouso, exibir **Pronto**. Esse limiar é uma convenção do exercício.
+- Proposta de limite visual de seis vídeos pendentes ou em processamento. Ao tentar o sétimo, devolver a peça e informar “Aguarde uma entrega para enviar outro vídeo”. Entregues liberam capacidade. Com muitos cartões, mostrar os primeiros e “+N”, com expansão acessível da fila completa.
 
-Os percentuais seguem a ordem 480p, 720p e 1080p. Mostrar **CPU ocupada** como núcleos ativos divididos por núcleos instalados. Com três tarefas prontas, os três cenários podem indicar 100%. Por isso o monitor também mostra quantas tarefas avançam e quantas aguardam. Se restar apenas uma tarefa em uma CPU de dois núcleos, o uso será 50%. Ao concluir, a CPU e a fila vão a zero.
+#### Referência para Design e QA
 
-**Exemplo de investigação.** Com um núcleo, adicionar 1 GB aumenta a RAM de 4 para 5 GB e a folga de 1 para 2 GB. A CPU segue atendendo uma conversão por intervalo. Após a tentativa, mostrar “Já havia memória disponível. Duas conversões continuam aguardando a CPU” enquanto essa condição for verdadeira. Com três núcleos, destacar as três tarefas executadas no mesmo intervalo. Derivar as mensagens da carga atual, inclusive no fim do lote.
+Lotes novos preparados antes de **Iniciar**. Valores no pico da primeira distribuição, antes de qualquer conclusão. Um vídeo com um núcleo leva 30 intervalos simulados. Com dois, leva 15. Com três ou mais, leva 10. Manter a mesma carga e a mesma RAM ao comparar CPUs.
 
-### Por baixo dos panos, comparação e ensaio
+| Vídeos | Núcleos | Tarefas | Em execução | Na fila | Pico de CPU |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 3 | 1 | 2 | 100% |
+| 1 | 2 | 3 | 2 | 1 | 100% |
+| 1 | 3 | 3 | 3 | 0 | 100% |
+| 1 | 4 | 3 | 3 | 0 | 75% |
+| 1 | 6 | 3 | 3 | 0 | 50% |
+| 1 | 8 | 3 | 3 | 0 | 38% |
+| 2 | 3 | 6 | 3 | 3 | 100% |
+| 2 | 4 | 6 | 4 | 2 | 100% |
+| 2 | 6 | 6 | 6 | 0 | 100% |
+| 2 | 8 | 6 | 6 | 0 | 75% |
+| 3 | 8 | 9 | 8 | 1 | 100% |
 
-**Por baixo dos panos** aproxima o servidor e revela o interior da configuração atual. Animar as tarefas saindo da fila, ocupando núcleos e voltando à fila quando ainda houver trabalho. Cada passagem deixa um bloco rotulado na fita do núcleo e move somente as barras atendidas. Mostrar a memória usada e a área livre em separado. Ao adicionar RAM, a área livre cresce. Ao trocar a CPU, as trilhas se reorganizam. O painel e a vista interna usam o mesmo relógio. Manter a bancada e a pausa disponíveis. **Voltar ao servidor** restaura a vista, o foco e o estado de reprodução corrente.
+Exemplo ao vivo com três núcleos. Preparar V1 e clicar em **Iniciar**. Soltar V2 antes de fechar o primeiro intervalo. A fila passa de zero a três. Ao fechar, V1 fica em 10/10/10 e V2 em 0/0/0. V2 ocupa os núcleos e V1 espera. Após o segundo intervalo, ambos têm 10/10/10. Trocar para seis núcleos nesse ponto. Após uma passagem completa, ambos têm 20/20/20 e a fila está vazia.
 
-**Comparar** congela o serviço e coloca lado a lado a configuração inicial e a atual. Mostrar capacidade, folga, uso da CPU, tarefas ativas e em espera, com fitas dos primeiros três intervalos de um lote idêntico em ambas. Identificar a comparação como reprodução de referência, independente do ponto atual do lote. Uma mudança exclusiva de RAM mantém as fitas iguais. Em celular, empilhar na mesma escala. **Voltar ao laboratório** devolve a configuração, o progresso, a vista, o foco e a condição de pausa anteriores.
+#### Cena de referência · A terceira chegada
 
-**Ensaiar resposta** fica disponível mesmo sem cumprir a missão. Suspender a execução e ocultar a bancada, o monitor, as explicações e as pistas também da árvore de acessibilidade. Focar a pergunta proposta para o laboratório.
+No mesmo servidor de oito núcleos, enviar três vídeos antes de qualquer conclusão. Ao mirar, mostrar projeção para a próxima distribuição se nenhuma tarefa terminar. Ao soltar, confirmar o recebimento imediatamente. Até a distribuição, identificar os recém-chegados como aguardando. Confirmar os números definitivos quando os cartões ocuparem os núcleos.
 
-> Neste servidor, o que aconteceria se você adicionasse apenas memória? E se trocasse a CPU de um núcleo por uma de três? Explique o que aconteceria com a fila em cada caso.
+| Gesto | Prévia sobre a entrada | Confirmação na distribuição |
+| --- | --- | --- |
+| Arrastar V1, soltar e clicar em **Iniciar** | 3/8 · fila 0 | Três trilhas acendem, cinco seguem livres. Pico de 38%. |
+| Levar V2 à entrada durante a primeira passagem | 6/8 · fila 0 | Três trilhas adicionais acendem. Duas seguem livres. Pico de 75%. |
+| Levar V3 durante a passagem seguinte | 8/8 · fila 1 | Duas trilhas adicionais acendem. Um cartão fica na fila, destacado pelo identificador e pela resolução. Pico de 100%. |
 
-Permitir responder no próprio ritmo, sem microfone, gravação ou nota. **Conferir minha resposta** revela três pontos. Havia memória suficiente para o serviço. Um núcleo alternava o processamento entre tarefas. Com três núcleos, cada resolução podia avançar no mesmo intervalo. **Ensaiar de novo** oculta as pistas e refaz a pergunta. **Voltar ao laboratório** restaura a sessão suspensa. **Reiniciar laboratório** descarta o lote e as alterações e inicia a configuração original. **Voltar ao início** encerra a sessão e retorna à escolha do Desafio 2.
+Na terceira distribuição, pela ordem acima, as três saídas de V3 entram primeiro, seguidas das três saídas de V2 e das duas primeiras de V1. **Nesse exemplo, a tarefa em espera é V1 · 1080p**. Na passagem seguinte ela volta a executar. A espera muda de tarefa e pode persistir no conjunto. Se o usuário recuar com V3, manter seis tarefas e nenhuma espera após a redistribuição.
+
+### Modo Missão · Cinco desafios progressivos
+
+Cada missão começa em repouso com a configuração indicada. Mostrar um objetivo e **Tentar novamente**. Ao cumprir o objetivo, congelar o instante decisivo com os cartões e a fita, acender o selo da etapa e exibir uma explicação curta ligada ao resultado. Ações disponíveis após a conquista incluem **Rever**, **Próxima missão** ou, na última, **Ensaiar resposta**, além de **Levar ao Livre**. Sem contagem regressiva ou perda de conquistas ao repetir uma etapa. As condições de sucesso abaixo orientam o teste e ficam ocultas até a tentativa.
+
+| Missão | Experiência do aluno | Condição de sucesso e resposta |
+| --- | --- | --- |
+| 1 · Servidor sobrecarregado | Com um núcleo e 4 GB, enviar um vídeo e iniciar. Após dois intervalos completos, congelar a terceira distribuição e perguntar “Quais conversões estão esperando? Qual recurso elas aguardam?”. | Marcar 480p e 720p na fila e indicar a CPU. O núcleo está com 1080p. Se escolher RAM, mostrar a folga e permitir seguir o percurso de uma tarefa. |
+| 2 · Faça um upgrade | Com um núcleo e 4 GB, preparar um vídeo. Trocar uma peça e comparar a mesma entrada com a configuração inicial. | Concluir o vídeo em menos de 30 intervalos. A comparação mostra quantos intervalos foram poupados. Se só aumentar a RAM, destacar a mudança na folga e os 30 intervalos em ambas as execuções. |
+| 3 · Elimine a fila | Com dois núcleos e 4 GB, iniciar um vídeo. Observar uma passagem e experimentar processadores. | Ver as três resoluções do mesmo vídeo avançarem em um intervalo completo sem fila. Ao trocar a CPU, animar a tarefa que esperava até o núcleo que passou a atendê-la. |
+| 4 · O mistério dos 100% | Com três núcleos e 12 GB, enviar um vídeo. Pausar no primeiro pico e perguntar “A CPU chegou a 100%. Há conversões esperando neste instante?”. | Responder “Não” e apontar a fila vazia e as três trilhas ocupadas. Em caso de dúvida, permitir comparar o mesmo vídeo com um núcleo e 12 GB e avançar um intervalo por vez. |
+| 5 · Otimize o servidor | Com três núcleos e 4 GB, iniciar V1 e arrastar V2 com V1 em execução. Assim que a fila persistir por dois intervalos completos, pausar e pedir a menor CPU que atende às seis conversões juntas. | Continuar e validar um intervalo completo com seis núcleos instalados, seis tarefas atendidas e fila vazia. Com quatro, destacar as duas em espera. Com oito, reconhecer que a fila sumiu e indicar os dois núcleos livres. Permitir refazer a escolha a partir da pausa. |
+
+Nas etapas 1 a 4 aceitar um vídeo por tentativa. Na 5, aceitar dois. Só habilitar o segundo envio depois de **Iniciar**, inclusive se a pessoa pausar para mirar. Sinalizar a entrada durante a primeira passagem de V1. Antecipar limites ao mirar e oferecer **Livre** para carga extra. Nas etapas 1 e 4, manter o cenário fixo até a resposta. Na 2, permitir montar a configuração antes de iniciar e mantê-la até a entrega, com opção de refazer. Na 3, liberar a CPU depois da primeira passagem. Na 5, liberar na pausa por congestionamento. Explicar cada bloqueio junto à peça. Se o primeiro vídeo terminar antes da chegada do segundo ou restarem menos tarefas que o objetivo exige, oferecer **Tentar novamente**. Registrar as conquistas apenas na sessão.
+
+### Modo Livre · Laboratório sem roteiro
+
+- **Criar demanda.** Enviar de zero a seis vídeos ativos, reutilizar miniaturas e trocar componentes antes, durante ou depois do processamento. Cada cartão traz o identificador do vídeo e cada saída traz também sua resolução. Sem pontuação ou condição de vitória.
+- **Variar a carga.** O texto da bancada identifica a quantidade de vídeos ainda não entregues. Para o protótipo, usar **Baixa** com um vídeo, **Média** com dois, **Alta** com três ou quatro e **Extrema** com cinco ou seis. São rótulos de volume de entrada. A saúde depende da espera observada. Cada entrega reduz o volume e libera espaço para novo arraste.
+- **Repetir.** Uma rodada vai do primeiro envio ao repouso. **Repetir carga** prepara juntos os vídeos da última rodada com novas identidades e as peças atuais. Se houve mais de seis envios ao longo da rodada, indicar que serão usados os seis últimos. **Repetir lotes**, opcional e desligado por padrão, reinicia automaticamente essa carga após 1,5 s de repouso. Se chegar um vídeo manual nesse intervalo, cancelar o reinício pendente e aguardar **Iniciar** com a nova entrada. Desmarcar a opção deixa a rodada em curso terminar normalmente.
+- **Levar ao Livre.** Após uma missão, abrir uma experiência Livre em repouso com o mesmo hardware. Pedir confirmação se isso substituir uma sessão Livre existente. Cancelar preserva as duas sessões.
+
+#### Como a placa reage
+
+Aumentar a rotação da ventoinha conforme o uso de CPU, sem saltos de ângulo. Acender o LED de cada núcleo que recebe uma tarefa. Traçar o caminho do cartão pelo circuito e apagar o LED ao liberar o núcleo. Fazer os indicadores de CPU e RAM subirem e descerem com o mesmo relógio das trilhas. O histórico marca cada chegada e troca de peça. Destacar a fila que cresce mesmo com a CPU no máximo. Ao pausar, preservar o quadro, inclusive o ângulo da ventoinha.
+
+Temperatura e consumo de energia ficam como ideias para uma evolução posterior. Esses valores precisariam de um modelo próprio para que o aluno pudesse interpretar as leituras.
+
+### Inspeção, comparação e entrevista
+
+- **Por baixo dos panos** aproxima o gabinete e expõe até oito trilhas. Um único relógio coordena cartões, fita, barras e fila. Manter a bancada disponível. **Voltar ao servidor** conserva foco, seleção e reprodução.
+- **Comparar** suspende a execução e reproduz uma carga idêntica nas configurações inicial e atual. Usar a quantidade de vídeos ativos na abertura ou a última carga repetível em repouso. Sem envios, orientar a enviar um vídeo. Separar a referência do histórico do aluno. Mostrar os três primeiros intervalos na mesma escala, **Avançar um intervalo**, RAM livre no pico, trilhas, fila e total de intervalos até a entrega calculado sobre a rodada completa. Explicar que os totais valem para este exercício. Em **Livre**, também permitir comparar a mesma RAM com um e três núcleos ao tocar no indicador de CPU. Na missão 4, usar essa comparação após a primeira resposta. Assim a pessoa vê uma barra avançar de um lado e três do outro.
+- **Ensaiar resposta** suspende o serviço e foca a pergunta “Como você distinguiria uma CPU muito ocupada de um servidor com conversões esperando? O que mudaria ao acrescentar RAM ou núcleos neste cenário?”. Sem pistas até **Conferir**. Mostrar uso versus espera, RAM já suficiente e relação entre demanda e núcleos. Permitir repetir sem microfone, gravação ou nota. Em ambos os painéis, **Voltar** restaura ponto, pausa, foco e rolagem. Nas missões 1 e 4, liberar comparação e ensaio após a primeira tentativa.
 
 ### Acessibilidade e idiomas
 
-- Mouse e toque permitem segurar, arrastar e soltar. No celular, manter o destino alcançável durante o gesto e permitir rolagem fora das peças. Em 320 × 568, empilhar áreas sem rolagem horizontal.
-- Oferecer alternativa completa por toque simples e teclado. Selecionar a peça, focar o destino, conferir a prévia e confirmar com toque, Enter ou Espaço. Esc cancela e devolve o foco à origem. Oferecer remoção sem arrastar e indicar o banco de cada módulo.
-- Anunciar encaixe, rejeição e mudanças de capacidade por texto acessível. Identificar tarefas e estados por nomes, ícones e rótulos. Com movimento reduzido, substituir trajetórias por mudanças discretas e preservar a relação entre origem e destino. Som opcional.
-- Português do Brasil e inglês dos EUA devem cobrir perguntas, peças, controles, mensagens de erro, monitor e conferência. Trocar o idioma preserva o lote, as peças e a pausa. Cancelar uma prévia pendente sem aplicá-la.
+Mouse e toque permitem segurar e arrastar, inclusive com rolagem junto às bordas. Oferecer selecionar peça → selecionar destino → confirmar por toque simples, Enter ou Espaço. Esc cancela. Dar foco visível e nomes acessíveis a vídeos, encaixes, núcleos e comandos. Anunciar recebimento, recusa, mudança de fila e entrega sem narrar cada amostra. Com movimento reduzido, substituir trajetórias por mudanças imediatas de estado com rótulos e contadores. Som opcional. Garantir PT-BR e EN-US sem perder fila, missão, pausa ou progresso ao trocar idioma. Em 320 × 568, manter resumo visível durante o arraste, empilhar comparações, permitir rolagem vertical e evitar corte ou rolagem horizontal.
 
-## Critérios de aceite de Praticar · Aprovados em 17/12/2026
+## Critérios de aceite da evolução
 
-| ID | Cenário | Resultado verificável |
+| ID | Verificação | Resultado esperado |
 | --- | --- | --- |
-| LAB-01 | Entrar diretamente em Praticar. | O serviço inicia com 1 núcleo, 4 GB instalados, 3 GB em uso e três resoluções. No primeiro intervalo, uma avança e duas esperam. |
-| LAB-02 | Segurar, arrastar e soltar 1 GB e depois 2 GB em bancos livres. | A cópia acompanha o gesto. As prévias mostram 4 → 5 → 7 GB. Cada encaixe ocorre uma vez. Ao final há 7 GB instalados, 4 GB livres e duas peças removíveis. |
-| LAB-03 | A partir dos 4 GB, adicionar 4 GB e 2 GB. Tentar mais 4 GB. Depois instalar 2 GB e tentar 1 GB. | Recusar 14 GB, manter 10 GB. Aceitar 12 GB e recusar 13 GB. A peça volta à bancada com a causa visível. |
-| LAB-04 | Adicionar quatro módulos de 1 GB, tentar um quinto, retirar um e recolocar. | Com 8 GB, o quinto é recusado por falta de encaixe. A remoção baixa o total a 7 GB e libera um banco. Reinstalar restaura 8 GB. |
-| LAB-05 | Soltar RAM sobre CPU, soltar fora, cancelar a remoção e usar Esc durante a troca de CPU. | A peça retorna à origem. Mantêm-se os componentes e a ordem normal de execução. Não há pulso de sucesso nem consumo de capacidade. |
-| LAB-06 | Comparar lotes novos com 1, 2 e 3 núcleos e depois trocar de 1 para 3 durante uma execução. | Os dois primeiros intervalos correspondem à tabela. A troca preserva o progresso e distribui as tarefas restantes no intervalo seguinte. Uma CPU substitui a anterior. |
-| LAB-07 | Adicionar apenas RAM com três tarefas prontas e abrir a vista interna. | A área livre aumenta. O número de trilhas e a quantidade de tarefas atendidas por intervalo permanecem iguais. O texto identifica a espera por CPU. |
-| LAB-08 | Instalar 3 núcleos com três tarefas prontas e depois voltar a 1. | As três barras avançam juntas e a missão é sinalizada. Ao reduzir, uma avança por vez. CPU a 100% pode aparecer em ambos os casos. Nenhuma duração real ou multiplicador é exibido. |
-| LAB-09 | Pausar, alterar peças, continuar, alternar vistas e comparar. | Em pausa, só a configuração e a prévia mudam. As fitas da comparação partem do mesmo lote de referência. O retorno preserva o ponto da simulação e o foco. |
-| LAB-10 | Terminar um lote, rodar outro e reiniciar. | As conclusões permanecem até uma ação. Novo lote conserva as peças e zera as barras. Reiniciar repõe 1 núcleo, 4 GB e fila inicial. Sair interrompe sons e animações. |
-| LAB-11 | Ensaiar, conferir, repetir e voltar. | A pergunta recebe foco e fica sem pistas até a ação explícita. A conferência cobre os três pontos do cenário. O retorno preserva a execução suspensa. |
-| LAB-12 | Repetir em 320 × 568 e tela ampla, nos dois idiomas, com teclado, toque, mouse, som desligado e movimento reduzido. | Instalação, cancelamento, remoção e revisão são possíveis em cada modalidade. A troca de idioma preserva o estado e todos os controles têm foco visível e nomes acessíveis. |
-| LAB-13 | Executar a jornada guiada e as regressões existentes. | Os nove critérios abaixo continuam atendidos em Aprender, inclusive previsões, revisões e ensaio. O Desafio 1 mantém seus fluxos. |
-| LAB-14 | Com animações ativas, segurar uma peça, passar por dois encaixes, recuar e soltar no destino válido. Repetir com mouse e dedo. | A peça acompanha o gesto sem saltos. O destaque e a prévia mudam de destino. A capacidade só muda na soltura, quando a peça se alinha, trava e permanece visível. Um pulso liga o encaixe ao indicador atualizado. O serviço continua avançando durante o gesto. |
-| LAB-15 | Abrir **Por baixo dos panos** com um núcleo, instalar uma CPU de três núcleos e pausar durante o processamento. | É possível seguir cada resolução da fila ao núcleo. As trilhas passam de uma para três. O bloco de cada trilha coincide com a barra que avança. A pausa congela os movimentos no mesmo instante. |
+| NOVO-01 | Entrar nos dois modos, alternar e reiniciar um deles. | Repouso inicial correto, sessões independentes e nenhuma entrada automática. |
+| NOVO-02 | Mirar, recuar, cancelar e soltar fora, depois enviar duas vezes a mesma miniatura. | Nenhuma criação inválida. Dois identificadores, seis conversões e dois pulsos de recebimento. Nenhum arquivo enviado. |
+| NOVO-03 | Reproduzir a cena de oito núcleos com relógio controlado. | Prévia sem efeito antecipado, confirmação de 3/8, 6/8 e 8/8 com filas 0, 0 e 1. Identificar a saída em espera e sua retomada. |
+| NOVO-04 | Reproduzir todas as linhas da tabela e o exemplo ao vivo. | Picos, distribuição e progresso coincidem. Nenhuma tarefa ocupa dois núcleos no mesmo intervalo. |
+| NOVO-05 | Observar um vídeo com três núcleos e depois dois com três núcleos. | Pico de 100% em ambos. Só a espera persistente dispara congestionamento. Seis núcleos eliminam a fila das seis tarefas. |
+| NOVO-06 | Somar 1 e 2 GB, substituir 1 por 4 e somar 2. Tentar mais 1. Remover um módulo. | Totais 5, 7, 10 e 12 GB. Recusar 13 GB. Retirada libera o banco. Quatro módulos de 1 GB ocupam todos os bancos com 8 GB. Nenhuma alteração de RAM acelera o lote. |
+| NOVO-07 | Trocar CPU aos 1.490 ms, repetir com RAM e em pausa. | Só a CPU válida reinicia o intervalo. Preservar progresso e ordem. Nenhum crédito durante pausa. |
+| NOVO-08 | Executar as cinco missões, tentar respostas incorretas, usar CPU de oito na última e repetir. | Conferir as condições individuais e as cinco conquistas. Oito resolve a fila e mantém o objetivo de menor capacidade em aberto. |
+| NOVO-09 | Em Livre, preparar seis vídeos, tentar um sétimo, iniciar, concluir e repetir. | Dezoito tarefas aceitas, excedente recusado, seis entregas únicas, repouso e repetição com o hardware mantido. |
+| NOVO-10 | Pausar no interior, comparar, ensaiar e retornar. | Trilhas e barras concordam. Referências isoladas e ensaio sem pistas iniciais. Retorno ao mesmo instante e foco. |
+| NOVO-11 | Repetir em tela ampla, 390 × 844 e 320 × 568, nos dois idiomas, com mouse, toque, teclado, movimento reduzido e áudio desligado. | Todo o fluxo permanece utilizável, inclusive cancelamento, remoção, envio e inspeção da fila completa. |
+| NOVO-12 | Sair durante arraste e durante processamento. Executar regressões de Aprender e Desafio 1. | Sem som, animação, crédito tardio ou duplicação ao reentrar. Jornada guiada e Desafio 1 preservados. |
+| NOVO-13 | Com mouse e depois toque, arrastar V2 durante V1, recuar e voltar à entrada. Soltar e enviar V3 antes do fim do desdobramento em Livre. | A miniatura acompanha o contato, a prévia desaparece ao recuar e o relógio continua. Cada envio confirmado gera exatamente três cartões identificáveis, um pulso e um marcador no gráfico. A soma de cartões em execução, espera e concluídos é nove. |
+| NOVO-14 | Instalar oito núcleos, enviar V1, V2 e V3 na sequência da cena de referência. Pausar no pico e seguir a tarefa em espera até a próxima distribuição. | LEDs, cooler, fase e gráfico congelam juntos. Após continuar, o cartão V1 · 1080p ocupa um núcleo e uma tarefa diferente assume o lugar na fila. |
+| NOVO-15 | Em Livre, ativar repetição automática. Concluir uma rodada. Na seguinte, arrastar um vídeo durante o repouso entre lotes. | Na primeira transição, a carga reinicia uma única vez após 1,5 s. Na segunda, só o vídeo manual fica preparado, sem progresso até **Iniciar**. |
+| NOVO-16 | Comparar um vídeo com 12 GB e CPUs de um e três núcleos. Avançar um intervalo em paralelo. | Os dois picos chegam a 100%. De um lado, uma barra avança, duas tarefas aguardam e a referência totaliza 30 intervalos. Do outro, três barras avançam, a fila fica vazia e o total é 10. |
+| NOVO-17 | Com oito núcleos, iniciar V1 e soltar V2 aos 1.490 ms. Inspecionar o relógio em 1.500 e 3.000 ms. | Aos 1.500 ms, as três saídas de V1 estão em 10% e as de V2 em 0%. Aos 3.000 ms, as de V1 estão em 20% e as de V2 em 10%. Os cinco núcleos livres no instante da chegada não dão crédito retroativo. |
+
+### Regras de reteste · Cinco ajustes aprovados
+
+Os cinco cenários complementam os critérios NOVO indicados. Repetir em português e inglês, com atenção ao foco e à leitura em 320 × 568. Registrar o resultado no [relatório de QA](QA-PBI-004-missao-livre.md).
+
+| Achado | Cenário | Resultado exigido |
+| --- | --- | --- |
+| QA-01 · NOVO-08 | Acertar a primeira missão e abrir **Rever**. | Destacar o instante da pergunta. O núcleo 1 atende 1080p e a fila contém 480p e 720p. Identificar como histórico as duas passagens já encerradas, primeiro 480p e depois 720p. Manter a terceira distribuição separada das passagens concluídas. |
+| QA-02 · NOVO-11 | Em Livre, iniciar três vídeos com um núcleo. Focar **+2**, expandir com Enter e aguardar uma redistribuição. | Preservar expansão e foco. Outro Enter recolhe a fila. Se a expansão desaparecer enquanto o controle estiver focado, transferir o foco ao resumo da fila. Se o foco estiver em outro elemento, preservá-lo. |
+| QA-03 · NOVO-16 | Em Livre, abrir **Ver CPU** com um vídeo, 12 GB e oito núcleos. Repetir com quatro. | Identificar o exemplo didático fixo de um e três núcleos, ambos com 12 GB. Informar separadamente a CPU e a RAM instaladas. Orientar a usar **Comparar** para ver a configuração inicial e a instalada. Ao voltar, confirmar que o servidor mantém suas peças. |
+| QA-04 · NOVO-10 e NOVO-16 | Avançar três vezes nas duas comparações. | Mostrar o passo atual e o fim da demonstração em 3/3. No mesmo lugar, oferecer **Rever os 3 intervalos** com foco preservado. O próximo acionamento permite repetir a sequência. Preservar os totais do lote completo e a sessão suspensa. |
+| QA-05 · NOVO-11 e NOVO-14 | Em Livre, com oito núcleos e três vídeos, pausar no pico em 320 × 568 antes de qualquer entrega. | Junto à entrada, ler simultaneamente a CPU a 100%, oito conversões em execução e uma aguardando, sem rolar até o monitor detalhado. Resumo e monitor refletem a mesma amostra e permanecem estáveis em pausa. |
+
+### Validação da implementação
+
+- A revisão exploratória de 17 e 18/12 identificou cinco anomalias de experiência e acessibilidade. Após os ajustes, o QA confirmou os cinco cenários manualmente e adicionou regressões em português e inglês à suíte do laboratório, totalizando 13 cenários aprovados. Consulte os passos manuais, a matriz de cobertura e o reteste no [relatório de QA](QA-PBI-004-missao-livre.md).
+- O arquiteto testou as [36 configurações do motor](../tests/lab-engine.cjs), incluindo chegadas durante o intervalo, limites, troca de CPU e repetição.
+- O PO percorreu as cinco missões e confirmou, em Livre, a ocupação de 3, 6 e 8 núcleos em envios sucessivos. O retorno nas missões 1 e 4 foi ajustado para preservar a descoberta até a primeira tentativa.
+- Design conferiu a entrada de vídeo, o percurso dos cartões e a leitura do monitor em 320, 390 e 1280 px. Em movimento reduzido, os mesmos estados são mostrados sem deslocamento animado.
+- A [suíte de QA](../tests/lab.cjs) passou em 11 cenários no Chrome, com mouse, teclado, toque emulado e relógio controlado. A sequência de três vídeos confirmou que V1 · 1080p aguarda e volta a ocupar um núcleo na próxima distribuição. Passaram também as regressões de Aprender do Desafio 2, PBI-002, PBI-003 e PBI-005.
+- A interação em celular físico, o uso com leitor de tela externo e a avaliação com alunos continuam pendentes.
+
+### Roteiro de avaliação com alunos
+
+Em Livre, disponibilizar oito núcleos e 12 GB. Pedir à pessoa que envie um vídeo, inicie a simulação e faça a fila aparecer usando apenas a bandeja de vídeos. Observar se ela encontra a entrada sem ajuda, distingue a prévia do envio confirmado e identifica qual resolução aguarda. Usar **Pausar** para investigar um quadro. Perguntar “O que mudou entre o segundo e o terceiro envio?” e “Como você sabe se a CPU a 100% está dando conta do trabalho?”. Registrar onde a pessoa perdeu a relação entre a miniatura e suas três saídas. Esse teste de compreensão ainda está pendente.
+
+## Histórico · Praticar antes de Missão e Livre
+
+A [bancada pronta](../output/qa-pbi-004/servidor-pronto.png) e o [monitor de pico](../output/qa-pbi-004/servidor-pico.png) registram a evolução posterior ao PR #1, com início manual, troca direta, gráficos por fase e repetição automática opcional. As referências abaixo dizem respeito à implementação inicial de um vídeo. Adaptar a suíte aos critérios NOVO antes de declarar a nova versão aprovada.
+
 
 ## Praticar · Evidências da implementação em 17/12/2026
 
